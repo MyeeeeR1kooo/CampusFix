@@ -31,6 +31,7 @@ import { Navigate, useNavigate } from "react-router-dom";
 
 import { landingFor, useAuth } from "./AuthContext";
 import { Icon } from "../../components/Icon";
+import { BrandIcon } from "../../components/BrandIcon";
 import { TextField } from "../../components/Field";
 import { ApiError } from "../../api/client";
 import { mockSwitchOn } from "../../api/mockBridge";
@@ -92,7 +93,7 @@ export function LoginPage() {
     <div className="login-page">
       <div className="login-panel">
         <div className="login-brand">
-          <span className="brand-mark" aria-hidden="true"><Icon name="wrench" /></span>
+          <span className="brand-mark" aria-hidden="true"><BrandIcon /></span>
           <span>CampusFix</span>
         </div>
         <span className="login-kicker"><Icon name="building" className="icon-sm" /> CAMPUS REPAIRS, CONNECTED</span>

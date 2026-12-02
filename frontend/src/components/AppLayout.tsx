@@ -4,6 +4,7 @@ import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
 import { landingFor, navItemsFor, useAuth } from "../features/auth/AuthContext";
 import { ROLE_LABELS } from "../lib/labels";
 import { Icon, type IconName } from "./Icon";
+import { BrandIcon } from "./BrandIcon";
 
 const NAV_ICONS: Record<string, IconName> = {
   "/reports": "doc",
@@ -38,7 +39,7 @@ export function AppLayout() {
 
   const brand = (
     <Link to={landingFor(user.role)} className="brand" title="CampusFix">
-      <span className="brand-mark" aria-hidden="true"><Icon name="wrench" /></span>
+      <span className="brand-mark" aria-hidden="true"><BrandIcon /></span>
       <span className="brand-wordmark">CampusFix</span>
     </Link>
   );

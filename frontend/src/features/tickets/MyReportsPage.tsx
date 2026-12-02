@@ -14,7 +14,7 @@ import { api, type TicketStatus } from "../../api";
 import { FilterBar, Pagination, PriorityBadge, StatusBadge } from "../../components";
 import { SelectField } from "../../components/Field";
 import { classify } from "../../lib/errors";
-import { CATEGORY_LABELS, NEXT_ACTOR, STATUS_LABELS, STATUS_ORDER } from "../../lib/labels";
+import { CATEGORY_LABELS, NEXT_ACTOR, STATUS_LABELS, STATUS_ORDER, isTerminal } from "../../lib/labels";
 import { queryKeys } from "../../lib/queryClient";
 
 const PAGE_SIZE = 20;
@@ -45,7 +45,6 @@ export function MyReportsPage() {
           <h1>My repairs</h1>
           <p className="page-sub">Reports you submitted, newest first.</p>
         </div>
-        <Link className="button primary" to="/reports/new">Create a repair report</Link>
       </header>
 
       <FilterBar
@@ -97,34 +96,39 @@ export function MyReportsPage() {
               ? "Choose another status or clear the filter to see all your reports."
               : "When something in a campus building needs repair, report it here and follow its progress."}
           </p>
-          <div className="empty-action">
-            <Link className="button primary" to="/reports/new">Create a repair report</Link>
-          </div>
         </div>
       ) : items.length > 0 ? (
         <div className="ticket-cards" aria-label="My reports">
-          {items.map((ticket) => (
-            <article key={ticket.id} className="ticket-card">
-              <div className="ticket-card-head">
-                <StatusBadge status={ticket.status} />
-                <PriorityBadge priority={ticket.priority} />
-                <span className="ticket-card-code">{ticket.code}</span>
-              </div>
-              <Link className="ticket-card-title" to={`/tickets/${ticket.id}`}>
-                {ticket.title}
-              </Link>
-              <p className="ticket-card-meta">
-                {CATEGORY_LABELS[ticket.category]} · {ticket.location_label_snapshot}
-              </p>
-              <p className="ticket-card-meta">
-                Reported {new Date(ticket.created_at).toLocaleString()}
-              </p>
-              <p className="ticket-card-next">{NEXT_ACTOR[ticket.status]}</p>
-              <div className="ticket-card-foot">
-                <Link className="button" to={`/tickets/${ticket.id}`}>View details</Link>
-              </div>
-            </article>
-          ))}
+          {items.map((ticket) => {
+            const needsAction = ticket.allowed_actions.includes("CONFIRM");
+            const stateClass = isTerminal(ticket.status)
+              ? " ticket-card-terminal"
+              : needsAction ? " ticket-card-current" : "";
+            const titleId = `report-title-${ticket.id}`;
+
+            return (
+              <article key={ticket.id} className={`ticket-card${stateClass}`}>
+                <Link className="ticket-card-link" to={`/tickets/${ticket.id}`} aria-labelledby={titleId}>
+                  <div className="ticket-card-head">
+                    <span className="ticket-card-code">{ticket.code}</span>
+                    <span className="ticket-card-arrow" aria-hidden="true">↗</span>
+                  </div>
+                  <h2 className="ticket-card-title" id={titleId}>{ticket.title}</h2>
+                  <p className="ticket-card-meta">
+                    {CATEGORY_LABELS[ticket.category]} · <span className="mono">{ticket.location_label_snapshot}</span>
+                  </p>
+                  <div className="ticket-card-status">
+                    <StatusBadge status={ticket.status} />
+                    <PriorityBadge priority={ticket.priority} />
+                  </div>
+                  <p className="ticket-card-next">{NEXT_ACTOR[ticket.status]}</p>
+                  <p className="ticket-card-meta">
+                    Reported <time dateTime={ticket.created_at}>{new Date(ticket.created_at).toLocaleString()}</time>
+                  </p>
+                </Link>
+              </article>
+            );
+          })}
         </div>
       ) : null}
 

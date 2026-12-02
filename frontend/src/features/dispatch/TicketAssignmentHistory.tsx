@@ -11,7 +11,7 @@ const columns: TableColumn<Assignment>[] = [
 /** Server-authorized records; the current owner remains the detail's current_assignee. */
 export function TicketAssignmentHistory({ assignments }: { assignments: readonly Assignment[] }) {
   const rows = [...assignments].sort((a, b) => Date.parse(b.assigned_at) - Date.parse(a.assigned_at) || b.id - a.id);
-  return <section className="card" aria-label="Assignment history">
+  return <section className="card assignment-history" aria-label="Assignment history">
     <h2>Assignment history</h2>
     <DataTable rows={rows} columns={columns} rowKey={(assignment) => assignment.id} caption="Assignment records" emptyMessage="No assignments yet." />
   </section>;

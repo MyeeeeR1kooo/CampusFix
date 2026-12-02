@@ -1,5 +1,5 @@
 /**
- * 404 / 403 pages (status semantics: Baseline §11.5).
+ * 404 / 403 pages (status semantics: Baseline `11.5).
  *
  * Not-found copy is deliberately generic and carries no existence hint: a
  * reporter asking for another reporter's ticket gets the same page as one
@@ -7,6 +7,7 @@
  */
 
 import { Link } from "react-router-dom";
+import { Icon } from "../components/Icon";
 
 import { landingFor, useAuth } from "../features/auth/AuthContext";
 
@@ -14,6 +15,8 @@ export function NotFoundPage() {
   const { user } = useAuth();
   return (
     <div className="state-page">
+      <span className="state-icon" aria-hidden="true"><Icon name="doc" /></span>
+      <p className="state-code mono">404 · PAGE NOT FOUND</p>
       <h1>This page is not available</h1>
       <p className="muted">
         The address may be incorrect, or the item may have been removed.
@@ -29,6 +32,8 @@ export function DeniedPage() {
   const { user } = useAuth();
   return (
     <div className="state-page">
+      <span className="state-icon" aria-hidden="true"><Icon name="shield" /></span>
+      <p className="state-code mono">403 · ACCESS RESTRICTED</p>
       <h1>You don't have access to this page</h1>
       <p className="muted">Your account does not have permission for this area.</p>
       <Link className="button primary" to={user ? landingFor(user.role) : "/login"}>

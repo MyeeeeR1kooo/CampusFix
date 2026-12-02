@@ -1,153 +1,129 @@
-/**
- * Design tokens — CampusFix UI redesign v1.
- *
- * Everything visual resolves through these variables, so the palette, the type
- * scale and the geometry can be tuned in one place without touching component
- * rules.
- *
- * Layout of this file: one :root block, sections 1-7, named by role
- * (brand / n / accent / tone / fs / geometry / motion / layout).
- *
- * There used to be a section 8 of v0.2 aliases, kept so component rules written
- * against the old names would survive the redesign. It was scheduled for removal
- * "once components.css has been migrated"; a reference census found 31 of its 32
- * names had no reader anywhere in src, and the one live name (--primary-ink, 8
- * uses) pointed at #ffffff, which is --n-0. So the migration condition was
- * already met and the block is gone. Do not re-add aliases to bridge a rename:
- * rename the consumers instead, because an alias hides the second component from
- * any census of what a token is actually used for.
- *
- * The palette is contrast-checked, not contrast-asserted: every text pair
- * measured 2026-09-28 is tabulated in the notes below, and the floor is that
- * no text colour is lighter than --n-500. Colour is never the sole carrier of
- * a status (Baseline §13.3) — that part is enforced by labels, not here.
- */
+/* Official Fontshare CDN; local Inter remains the offline fallback. */
+@font-face {
+  font-family: "Cabinet Grotesk";
+  src: url("https://cdn.fontshare.com/wf/ZX6AQLSFYVDPN2URWO2MQFGTYYOHIS64/TPYPKOYWFQVNJHLLRXD4KFYX4LUOUW4Z/6QH2ALVTTK7IRVO5MYOQQ3OZNXW5SSS3.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Satoshi";
+  src: url("https://cdn.fontshare.com/wf/P2LQKHE6KA6ZP4AAGN72KDWMHH6ZH3TA/ZC32TK2P7FPS5GFTL46EU6KQJA24ZYDB/7AHDUZ4A7LFLVFUIFSARGIWCRQJHISQP.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Satoshi";
+  src: url("https://cdn.fontshare.com/wf/LAFFD4SDUCDVQEXFPDC7C53EQ4ZELWQI/PXCT3G6LO6ICM5I3NTYENYPWJAECAWDD/GHM6WVH6MILNYOOCXHXB5GTSGNTMGXZR.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Satoshi";
+  src: url("https://cdn.fontshare.com/wf/TTX2Z3BF3P6Y5BQT3IV2VNOK6FL22KUT/7QYRJOI3JIMYHGY6CH7SOIFRQLZOLNJ6/KFIAZD4RUMEZIYV6FQ3T3GP5PDBDB6JY.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../assets/fonts/inter-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../assets/fonts/jetbrains-mono-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+}
 
 :root {
-  /* ------------------------------------------------------------- 1. brand */
-  --brand-50: #eef3ff;
-  --brand-100: #dce6ff;
-  --brand-200: #bcceff;
-  --brand-500: #3968ec; /* gradient light stop — white labels sit on this: 4.81:1 */
-  --brand-600: #2450d8; /* primary — buttons, active nav, links */
-  --brand-700: #1b3ca8; /* pressed state, headings on brand tint */
-
-  /* Accent (amber) — reserved for "this is the current step" / "your turn".
-     The reservation is what keeps it meaningful, so the check is a census of the
-     declarations that use it rather than trust: some of them carry "turn" and
-     some are tolerated violations. --accent-50 is near-identical to --amber-bg
-     (RGB 0,1,3 apart); both exist because the surfaces they were picked for
-     differ, and the difference is one no tool would catch. */
-  --accent-50: #fff8eb;
-  --accent-200: #f3d6a0;
-  --accent-500: #f59e0b;
-  --accent-700: #b45309;
-
-  /* ---------------------------------------------------------- 2. neutrals */
-  /* n-400 and lighter are NOT text colours. They fail WCAG 1.4.3 on every
-     surface in this palette (n-400 on n-0 = 2.46:1), so they are legal only
-     on borders, rules and disabled decoration. Any new dimmed *label* starts
-     at n-500 — dimming is carried by size and weight, never by dropping
-     below the contrast the text already promises. */
   --n-0: #ffffff;
-  --n-25: #fbfcfe;
-  --n-50: #f6f8fb;
-  --n-100: #eff2f7;
-  --n-200: #e1e6ef;
-  --n-300: #cbd3e0;
-  --n-400: #9aa6b8;
-  --n-500: #646e80; /* text floor: 5.14 on n-0, 4.58 on n-100 — the worst real surface */
-  --n-600: #4c5972;
-  --n-700: #333f55;
-  --n-800: #1e2839;
-  --n-900: #111a28;
+  --n-25: #ffffff;
+  --n-50: #f4f4f5;
+  --n-100: #eeeee9;
+  --n-200: #e4e4de;
+  --n-300: #d0d0c7;
+  --n-400: #a6a69d;
+  --n-500: #64645b;
+  --n-600: #505049;
+  --n-700: #3c3c37;
+  --n-800: #27272a;
+  --n-900: var(--ink);
 
-  /* ------------------------------------------------- 3. semantic tone pairs
-     Each tone is a triple (ink / background / border). The same triple is used
-     by badges, banners, tags and statistic accents, so one semantic meaning
-     never renders in two different colours. */
-  --info: #1d4ed8;
-  --info-bg: #eef3ff;
-  --info-line: #c3d3fa;
+  --brand-50: var(--primary);
+  --brand-100: var(--primary);
+  --brand-200: var(--sage);
+  --brand-500: var(--ink);
+  --brand-600: var(--ink);
+  --brand-700: var(--ink);
+  --accent-50: var(--primary);
+  --accent-200: var(--ink);
+  --accent-500: var(--primary);
+  --accent-700: var(--cream);
 
-  --indigo: #3730a3;
-  --indigo-bg: #eef0ff;
-  --indigo-line: #c7c9f5;
+  --info: #46545b;
+  --info-bg: #f0f3f3;
+  --info-line: #d5dfe1;
+  --indigo: #534773;
+  --indigo-bg: #f3f0f8;
+  --indigo-line: #ded5ee;
+  --teal: #28675b;
+  --teal-bg: #ebf4f1;
+  --teal-line: #c9dfd8;
+  --amber: #775014;
+  --amber-bg: #fbf5e8;
+  --amber-line: #e9d8b5;
+  --green: #18764e;
+  --green-bg: #edf7ef;
+  --green-line: #c4dfcb;
+  --muted: #5e656b;
+  --muted-bg: #f1f2f2;
+  --muted-line: #dbdfe1;
+  --red: #a32925;
+  --red-bg: #fff1ef;
+  --red-line: #efc7c3;
+  --banner-error-ink: #791d18;
+  --banner-warn-ink: #684419;
+  --banner-info-ink: #3b4a51;
+  --skeleton-a: #efefeb;
+  --skeleton-b: #e7e7e0;
+  --field-invalid-bg: #fffcfb;
+  --overlay: rgb(24 24 27 / 45%);
 
-  --teal: #0f766e;
-  --teal-bg: #e9f7f5;
-  --teal-line: #a9dcd6;
-
-  --amber: #b45309;
-  --amber-bg: #fff7e8;
-  --amber-line: #f3d6a0;
-
-  --green: #15803d;
-  --green-bg: #edfaf2;
-  --green-line: #b7e4c7;
-
-  --muted: #5b6880;
-  --muted-bg: #f1f3f8;
-  --muted-line: #d6dce7;
-
-  --red: #c2261f;
-  --red-bg: #fdecea;
-  --red-line: #f5c0bc;
-
-  /* Banner headline inks. These are deliberately darker than the tone inks
-     above: a banner carries a whole sentence of text, so it needs the body
-     floor rather than the badge floor. Measured on their own backgrounds:
-     error 8.76, warning 7.02, info 10.00. */
-  --banner-error-ink: #7f1d1d;
-  --banner-warn-ink: #7a4a05;
-  --banner-info-ink: #173a73;
-
-  /* One-off surfaces that prose had already sanctioned but never named.
-     --skeleton-a is NOT --n-100: it is #eef2f7 against --n-100's #eff2f7, a
-     one-unit difference in red nobody can see and no tool would catch. It is
-     preserved at its exact value because promoting a literal must not quietly
-     move a pixel; the near-duplicate is noted here instead. */
-  --skeleton-a: #eef2f7;
-  --skeleton-b: #e3e9f1;
-  --field-invalid-bg: #fffcfc;
-  --overlay: rgba(17, 26, 40, 0.45);
-  --ring-current: rgba(245, 158, 11, 0.16);
-
-  /* ------------------------------------------------------------- 4. type */
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
-    "Microsoft YaHei", "Noto Sans SC", "Source Han Sans SC", sans-serif;
-  --font-mono: "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
-
-  --fs-display: 1.875rem; /* 30 — login brand */
-  --fs-h1: 1.5rem; /* 24 — page title */
-  --fs-h2: 1.25rem; /* 20 — section title */
-  --fs-h3: 1.0625rem; /* 17 — card / ticket title */
-  --fs-body: 0.9375rem; /* 15 — body copy */
-  --fs-sm: 0.8125rem; /* 13 — meta, hints, table headers */
-  --fs-xs: 0.75rem; /* 12 — badges, counts */
-  /* Form controls sit at 14px, one deliberate step under --fs-body, and do not
-     scale with the ramp. The size was sanctioned while it was left unnamed, so
-     seven declarations carried the literal. */
-  --fs-control: 0.875rem; /* 14 — buttons, inputs, selects, textarea, toast, timeline prose */
-  /* The micro-label tier: .data-table th, .strip-key and .data-table td::before
-     named it first; six more declarations were already at 11px. */
-  --fs-micro: 0.6875rem; /* 11 — uppercase labels, pills, rail names, tags */
-
-  --lh-tight: 1.3;
-  --lh-body: 1.6;
-
+  --font-sans: "Satoshi", "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, ui-monospace, monospace;
+  --fs-display: 4rem;
+  --fs-h1: 2.75rem;
+  --fs-h2: 1.5rem;
+  --fs-h3: 1rem;
+  --fs-body: 0.9375rem;
+  --fs-control: 0.875rem;
+  --fs-sm: 0.8125rem;
+  --fs-xs: 0.75rem;
+  --fs-micro: 0.6875rem;
+  --lh-tight: 1.2;
+  --lh-body: 1.55;
   --fw-regular: 400;
   --fw-medium: 500;
-  --fw-semibold: 600;
+  --fw-semibold: 700;
   --fw-bold: 700;
 
-  /* -------------------------------------------------------- 5. geometry */
-  --radius-sm: 6px;
-  --radius: 10px;
-  --radius-lg: 14px;
-  --radius-xl: 16px;
-  --radius-pill: 999px;
-
+  --radius-sm: 4px;
+  --radius: 8px;
+  --radius-lg: 12px;
+  --radius-xl: var(--radius-lg);
+  --radius-pill: var(--radius-sm);
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -156,73 +132,24 @@
   --space-6: 2rem;
   --space-7: 3rem;
 
-  --shadow-sm: 0 1px 2px rgba(17, 26, 40, 0.06);
-  --shadow-md: 0 4px 14px rgba(17, 26, 40, 0.09);
-  --shadow-lg: 0 18px 44px rgba(17, 26, 40, 0.16);
-  /* The sticky phone action bar casts upward, because it is pinned to the
-     bottom edge and the thing it must separate from is above it. The
-     sm/md/lg ladder is a depth ladder, not a direction ladder, so it has no
-     slot for this; naming the role keeps the literal out of responsive.css. */
-  --shadow-bar: 0 -4px 12px rgba(17, 26, 40, 0.06);
-
-  /* Keyboard focus ring. It is a two-band shadow, not one translucent band:
-     `input:focus` sets `outline: none` (components.css), which overrides the
-     global `:focus-visible` outline by specificity, so on text controls this
-     ring is the whole indicator. A single alpha band could not clear 3:1 —
-     rgba(36,80,216,.28) blends to #c2cef4 on white, 1.56:1, and even .7 alpha
-     only reaches 3.48. The opaque inner band separates the outer one from the
-     surface it lands on, holding 5.71:1 or better on every background in this
-     palette (worst: --red-bg) and 6.53:1 on cards. */
   --ring: 0 0 0 2px var(--n-0), 0 0 0 4px var(--brand-600);
-
-  /* -------------------------------------------------------- 6. motion */
   --dur-fast: 120ms;
   --dur: 180ms;
-  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* -------------------------------------------------------- 7. layout */
-  --page-max: 1200px;
-  /* This was 1360px and was the whole whitespace report: the
-     rail is a 240px grid track and track 2 is elastic, so a *constant* column
-     inside an elastic track turns every viewport pixel past ~1600 into two dead
-     gutters instead of content. 1600px is now the floor of the band below, not
-     its ceiling. */
-  --page-max-wide: 1600px;
-  --page-max-2xl: 1920px; /* the band's absolute ceiling */
-  --page-gutter: 3rem; /* 48px — the most the band may close in from each side */
-  /* The shell's content band, shared by `.app-main` and `.app-nav` so the header
-     and the page always start at the same x.
-     A floor, deliberately not a `min()`: `min(1600px, 100% - 128px)` would
-     *narrow* the column at 1280/1440/1600, which is the opposite of the fix.
-     CAUTION: this value contains a percentage, so it is only valid on a
-     top-level band element whose containing block is a shell grid track. Put it
-     on a card and it resolves against the card, and the result has no name.
-     (It cannot be used as a grid *track sizing function* either — a track's `100%`
-     resolves against the grid container, not the content track. That is what the
-     short-lived `--shell-band` was for, and why it could be dropped once the
-     rail sat flush to the viewport again: nothing needs to know
-     the band's width from the shell's side.) */
-  --page-band: clamp(
-    var(--page-max-wide),
-    100% - 2 * var(--page-gutter),
-    var(--page-max-2xl)
-  );
-  --identity-bar: 3.5rem; /* 56 — brand + role + account */
-  --task-bar: 3rem; /* 48 — role task navigation (720-1023px only) */
-  --header-height: calc(var(--identity-bar) + var(--task-bar));
-  /* The rail replaces the task tier from 1024px up, and
-     --header-height is re-derived to --identity-bar there: below that tier the
-     48px it adds is a gap that no longer exists, and .detail-side's sticky
-     offset is measured against it (responsive.css). */
-  --nav-rail: 240px; /* ≥1280px — labels + icons */
-  --nav-rail-collapsed: 64px; /* 1024-1279px — icons only */
-  --tab-bar: 3.5rem; /* 56 — mobile bottom tab bar */
-  --tap-target: 2.75rem; /* 44px — the accessibility minimum */
-  --tap-target-lg: 3rem; /* 48px — field use (gloves, one hand) */
-
-  /* Breakpoints are documented here for auditability; CSS media queries
-     cannot read variables, so the literal values live in responsive.css. */
-  --bp-lg: 1024px;
-  --bp-md: 720px;
-  --bp-sm: 640px;
+  --page-max: 72rem;
+  --sidebar-width: 15rem;
+  --topbar-height: 5rem;
+  --shell-top: 0px;
+  --tap-target: 2.75rem;
+  --tap-target-lg: 3rem;
+  --primary: #0b3289;
+  --cream: #faf2e0;
+  --sage: #1660ab;
+  --chart-secondary: #b7c6c2;
+  --ink: #0b3289;
+  --font-heading: "Cabinet Grotesk", "Inter", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --shadow: 4px 4px 0 0 var(--ink);
+  --shadow-lg: 8px 8px 0 0 var(--ink);
+  --dot-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ccircle cx='2' cy='2' r='1' fill='%23FAF2E0' fill-opacity='.1'/%3E%3C/svg%3E");
 }

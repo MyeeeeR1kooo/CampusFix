@@ -157,7 +157,7 @@ describe("create a repair report (#51)", () => {
     const photos = screen.getByRole("region", { name: "Photos" });
     expect(within(photos).getByText("No report photos were attached.")).toBeInTheDocument();
     expect(within(photos).getByText("No resolution photos have been submitted.")).toBeInTheDocument();
-    expect(screen.getByText(/Library \/ 2 \/ Reading room/)).toBeInTheDocument();
+    expect(screen.getByRole("group", { name: "Library / 2 / Reading room" })).toBeInTheDocument();
   });
 
   it("shows the server's field error for a disguised image and stays on the form", async () => {
@@ -497,7 +497,7 @@ describe("conversation on the shared detail (#54)", () => {
     renderAt("/tickets/1");
 
     await screen.findByRole("heading", { name: "Classroom lights flicker" });
-    expect(screen.getByText(/Teaching Building A \/ 3 \/ 301/)).toBeInTheDocument();
+    expect(screen.getByRole("group", { name: "Teaching Building A / 3 / 301" })).toHaveTextContent("3F");
     expect(screen.queryByText(/Renamed Hall/)).toBeNull();
   });
 });

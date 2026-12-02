@@ -40,9 +40,9 @@ export function AccountManagementPage() {
     { key: "name", label: "Name", render: (row) => row.name },
     { key: "email", label: "Email", render: (row) => row.email },
     { key: "role", label: "Role", render: (row) => ROLE_LABELS[row.role] },
-    { key: "status", label: "Status", render: (row) => <span className={`badge ${row.active ? "badge-success" : "badge-muted"}`}>{row.active ? "Active" : "Inactive"}</span> },
+    { key: "status", label: "Status", render: (row) => <span className={`badge ${row.active ? "badge-success" : "badge-muted"}`}><span className="badge-dot" aria-hidden="true" />{row.active ? "Active" : "Inactive"}</span> },
     { key: "actions", label: "Actions", render: (row) => <div className="cell-actions">
-      <button type="button" disabled={toggle.isPending} onClick={() => {
+      <button className={row.active ? "ghost ghost-danger" : "ghost"} type="button" disabled={toggle.isPending} onClick={() => {
         setActionError(undefined);
         if (row.active) setToDisable(row);
         else void toggle.mutateAsync({ id: row.id, active: true }).catch((failure) => setActionError(classify(failure).message));

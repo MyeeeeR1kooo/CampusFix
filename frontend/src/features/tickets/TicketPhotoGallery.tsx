@@ -9,6 +9,7 @@
 import { useEffect, useState } from "react";
 
 import { api, type Attachment } from "../../api";
+import { Icon } from "../../components/Icon";
 import { PHOTO_PURPOSE_LABELS } from "../../lib/labels";
 
 function Photo({ photo }: { photo: Attachment }) {
@@ -52,9 +53,9 @@ function Photo({ photo }: { photo: Attachment }) {
         )}
         <figcaption>
           <span className="file-name">{photo.original_name}</span>
-          <span className="muted">
+          <time className="muted" dateTime={photo.created_at}>
             {new Date(photo.created_at).toLocaleDateString()}
-          </span>
+          </time>
         </figcaption>
       </figure>
     </li>
@@ -74,7 +75,10 @@ function PhotoGroup({ title, photos, empty }: {
           {photos.map((photo) => <Photo key={photo.id} photo={photo} />)}
         </ul>
       ) : (
-        <p className="muted">{empty}</p>
+        <div className="photo-empty">
+          <Icon name="camera" />
+          <p>{empty}</p>
+        </div>
       )}
     </div>
   );

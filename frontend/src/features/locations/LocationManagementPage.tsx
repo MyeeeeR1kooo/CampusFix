@@ -46,7 +46,7 @@ function LocationForm({ initial, onSave, onCancel }: {
 
   return <section className="card" aria-label={initial ? "Edit location" : "New location"}>
     <h2>{initial ? "Edit location" : "New location"}</h2>
-    <form className="form form-inline" onSubmit={(event) => { void submit(event); }} noValidate>
+    <form className="form form-inline location-form" onSubmit={(event) => { void submit(event); }} noValidate>
       <TextField id="location-building" label="Building" required disabled={isSubmitting} error={errors.building?.message} {...register("building")} />
       <TextField id="location-floor" label="Floor" required disabled={isSubmitting} error={errors.floor?.message} {...register("floor")} />
       <TextField id="location-room" label="Room or area" required disabled={isSubmitting} error={errors.room_or_area?.message} {...register("room_or_area")} />
@@ -92,13 +92,13 @@ export function LocationManagementPage() {
   });
 
   const columns: TableColumn<Location>[] = [
-    { key: "building", label: "Building", render: (row) => row.building },
-    { key: "floor", label: "Floor", render: (row) => row.floor },
-    { key: "room", label: "Room or area", render: (row) => row.room_or_area },
+    { key: "building", label: "Building", render: (row) => <span className="mono">{row.building}</span> },
+    { key: "floor", label: "Floor", render: (row) => <span className="mono">{row.floor}</span> },
+    { key: "room", label: "Room or area", render: (row) => <span className="mono">{row.room_or_area}</span> },
     { key: "status", label: "Status", render: (row) => <span className={`badge ${row.active ? "badge-success" : "badge-muted"}`}>{row.active ? "Active" : "Inactive"}</span> },
     { key: "actions", label: "Actions", render: (row) => <div className="cell-actions">
-      <button type="button" disabled={toggle.isPending || save.isPending} onClick={() => { setEditing(row); setFormOpen(true); setActionError(undefined); }}>Edit</button>
-      <button type="button" disabled={toggle.isPending || save.isPending} onClick={() => {
+      <button className="ghost" type="button" disabled={toggle.isPending || save.isPending} onClick={() => { setEditing(row); setFormOpen(true); setActionError(undefined); }}>Edit</button>
+      <button className={row.active ? "ghost ghost-danger" : "ghost"} type="button" disabled={toggle.isPending || save.isPending} onClick={() => {
         setActionError(undefined);
         if (row.active) setToDisable(row);
         else void toggle.mutateAsync({ id: row.id, active: true }).catch((failure) => setActionError(classify(failure).message));
@@ -107,9 +107,13 @@ export function LocationManagementPage() {
   ];
 
   return <div className="page">
-    <h1>Location management</h1>
-    <p>Manage the building, floor and room or area available for new reports. Existing reports keep their original location name.</p>
-    {!formOpen && <div className="form-actions"><button className="primary" type="button" onClick={() => { setEditing(null); setFormOpen(true); setActionError(undefined); }}>New location</button></div>}
+    <header className="page-head management-head">
+      <div>
+        <h1>Location management</h1>
+        <p className="page-sub">Manage the building, floor and room or area available for new reports. Existing reports keep their original location name.</p>
+      </div>
+      {!formOpen && <button className="primary" type="button" onClick={() => { setEditing(null); setFormOpen(true); setActionError(undefined); }}>New location</button>}
+    </header>
     {formOpen && <LocationForm key={editing?.id ?? "new"} initial={editing} onSave={async (values) => { await save.mutateAsync({ initial: editing, values }); }} onCancel={() => { setFormOpen(false); setEditing(null); }} />}
     {actionError && <p role="alert">{actionError}</p>}
     <DataTable rows={query.data?.items ?? []} columns={columns} rowKey={(row) => row.id} caption="All locations" loading={query.isPending} error={query.error ? classify(query.error).message : undefined} onRetry={() => { void query.refetch(); }} emptyMessage="No locations yet." />

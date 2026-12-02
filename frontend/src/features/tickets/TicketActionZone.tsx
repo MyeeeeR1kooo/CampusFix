@@ -64,7 +64,7 @@ export function allowedLifecycleActions(actions: readonly TicketAction[]): Lifec
 }
 
 interface ActionRun {
-  /** Present so §13.3's mutation cache can re-fetch the ticket that was acted on. */
+  /** Present so `13.3's mutation cache can re-fetch the ticket that was acted on. */
   id: number;
   request: () => Promise<unknown>;
   success: string;
@@ -82,7 +82,7 @@ interface RunOptions {
 /**
  * One mutation path for every action. Success invalidates the ticket detail and
  * lists; a conflict is already toasted and re-fetched by the mutation cache
- * (§13.3), so the dialog closes and lets the refreshed ticket speak.
+ * (`13.3), so the dialog closes and lets the refreshed ticket speak.
  */
 function useActionRunner(ticketId: number, close: () => void) {
   const client = useQueryClient();
@@ -123,7 +123,7 @@ function useActionRunner(ticketId: number, close: () => void) {
           if (formField) input.setFieldError(formField, message);
         }
       }
-      // Keep field hints alongside the dialog's request-level error summary (§13.3).
+      // Keep field hints alongside the dialog's request-level error summary (`13.3).
       throw error;
     }
   }
@@ -166,23 +166,17 @@ export function TicketActionZone({
 
   return (
     <section ref={zone} tabIndex={-1} className="action-zone" aria-label="Actions available to you">
-      <div className="action-panel">
-        <h2>Actions</h2>
-        <p className="action-hint">
-          Only the steps your account can take on this ticket are shown.
-        </p>
-        <div className="action-buttons">
-          {actions.map((action) => (
-            <button
-              key={action}
-              type="button"
-              className={DANGER_ACTIONS.includes(action) ? "danger" : "primary"}
-              onClick={() => setOpen({ action, ticketId: ticket.id })}
-            >
-              {ACTION_LABELS[action]}
-            </button>
-          ))}
-        </div>
+      <div className="action-buttons">
+        {actions.map((action) => (
+          <button
+            key={action}
+            type="button"
+            className={DANGER_ACTIONS.includes(action) ? "danger" : "primary"}
+            onClick={() => setOpen({ action, ticketId: ticket.id })}
+          >
+            {ACTION_LABELS[action]}
+          </button>
+        ))}
       </div>
 
       {openAction === "REVIEW" ? <ReviewDialog ticket={ticket} close={close} fallback={fallback} /> : null}

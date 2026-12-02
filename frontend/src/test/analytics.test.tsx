@@ -65,7 +65,22 @@ describe("analytics page", () => {
     const zeroStatusBar = status.closest("li")?.querySelector<HTMLElement>(".distribution-fill");
     expect(zeroStatusBar).toHaveStyle({ width: "0%" });
     const activity = screen.getByLabelText("3 created, 0 closed");
-    expect(activity.querySelector<HTMLElement>(".trend-bar-created")).toHaveStyle({ height: "100%" });
+    expect(activity.querySelector<HTMLElement>(".trend-bar-created")).toHaveStyle({ height: "30%" });
     expect(activity.querySelector<HTMLElement>(".trend-bar-closed")).toHaveStyle({ height: "0%" });
+    expect([...document.querySelectorAll(".trend-scale > span")].map((tick) => tick.textContent)).toEqual(["0", "5", "10"]);
+  });
+
+  it("expands the trend scale when a daily count exceeds ten", async () => {
+    renderAnalytics({
+      ...emptyAnalytics,
+      daily_trend: [
+        { date: "2026-10-23", created_count: 12, closed_count: 6 },
+        { date: "2026-10-24", created_count: 3, closed_count: 0 },
+      ],
+    });
+    const activity = await screen.findByLabelText("12 created, 6 closed");
+    expect(activity.querySelector<HTMLElement>(".trend-bar-created")).toHaveStyle({ height: "100%" });
+    expect(activity.querySelector<HTMLElement>(".trend-bar-closed")).toHaveStyle({ height: "50%" });
+    expect(screen.getByLabelText("3 created, 0 closed").querySelector<HTMLElement>(".trend-bar-created")).toHaveStyle({ height: "25%" });
   });
 });

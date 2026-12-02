@@ -13,8 +13,8 @@ export function FilterBar({ children, onSubmit, onReset, busy = false, label = "
   return <form className="filter-bar" aria-label={label} aria-busy={busy} onSubmit={(event) => { event.preventDefault(); if (!busy) onSubmit(event); }}>
     {children}
     <div className="filter-actions">
-      <button type="submit" className="primary" disabled={busy}>Apply filters</button>{" "}
-      <button type="button" onClick={onReset} disabled={busy}>Clear filters</button>
+      <button type="submit" disabled={busy}>Apply filters</button>
+      <button type="button" className="filter-clear" onClick={onReset} disabled={busy}>Clear filters</button>
     </div>
   </form>;
 }

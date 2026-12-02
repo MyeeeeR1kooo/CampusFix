@@ -57,18 +57,17 @@ describe("#55 technician workbench — FR-04 / UC-03 entry", () => {
   it("uses session-scoped server queries and status filters without sending an actor or admin-only assignee filter", async () => {
     await signIn(); openWorkbench();
     await screen.findByRole("link", { name: "Washroom tap keeps dripping" });
-    await userEvent.selectOptions(screen.getByLabelText("Status"), "ASSIGNED");
-    await userEvent.click(screen.getByRole("button", { name: "Apply filters" }));
+    await userEvent.click(screen.getByRole("button", { name: /^Assigned$/ }));
     await waitFor(() => expect(screen.queryByRole("link", { name: "Air conditioner makes a rattling noise" })).not.toBeInTheDocument());
     expect(screen.getByRole("link", { name: "Washroom tap keeps dripping" })).toBeInTheDocument();
     const params = new URL(listPaths.at(-1)!, "http://localhost").searchParams;
     expect([...params.keys()].sort()).toEqual(["limit", "status"]);
     expect(params.get("status")).toBe("ASSIGNED");
     expect(params.get("limit")).toBe("20");
-    await userEvent.selectOptions(screen.getByLabelText("Status"), "REJECTED");
-    await userEvent.click(screen.getByRole("button", { name: "Apply filters" }));
+    await userEvent.click(screen.getByText("Other statuses", { selector: "summary" }));
+    await userEvent.click(screen.getByRole("button", { name: /^Rejected$/ }));
     expect(await screen.findByText("No assigned tickets match this status.")).toBeInTheDocument();
-    await userEvent.click(screen.getByRole("button", { name: "Clear filters" }));
+    await userEvent.click(screen.getByRole("button", { name: /^All$/ }));
     expect(await screen.findByRole("link", { name: "Air conditioner makes a rattling noise" })).toBeInTheDocument();
   });
 
@@ -91,8 +90,7 @@ describe("#55 technician workbench — FR-04 / UC-03 entry", () => {
     await screen.findByRole("link", { name: "New assignment 20" });
     await userEvent.click(screen.getByRole("button", { name: "Next" }));
     await screen.findByRole("link", { name: "Washroom tap keeps dripping" });
-    await userEvent.selectOptions(screen.getByLabelText("Status"), "ASSIGNED");
-    await userEvent.click(screen.getByRole("button", { name: "Apply filters" }));
+    await userEvent.click(screen.getByRole("button", { name: /^Assigned$/ }));
     expect(await screen.findByRole("link", { name: "New assignment 20" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Previous" })).toBeDisabled();
     expect(new URL(listPaths.at(-1)!, "http://localhost").searchParams.has("cursor")).toBe(false);
@@ -144,8 +142,7 @@ describe("#55 technician workbench — FR-04 / UC-03 entry", () => {
     installMock((request) => request.path.startsWith("/api/tickets?")
       ? new Response(JSON.stringify({ error: { code: "FORBIDDEN", message: "Not allowed", request_id: "denied", field_errors: [] } }), { status: 403 })
       : mock.responder(request));
-    await userEvent.selectOptions(screen.getByLabelText("Status"), "ASSIGNED");
-    await userEvent.click(screen.getByRole("button", { name: "Apply filters" }));
+    await userEvent.click(screen.getByRole("button", { name: /^Assigned$/ }));
     expect(await screen.findByRole("heading", { name: /don't have access/i }, { timeout: 4000 })).toBeInTheDocument();
     expect(screen.queryByRole("table", { name: "My assigned tickets" })).not.toBeInTheDocument();
   });
@@ -154,8 +151,7 @@ describe("#55 technician workbench — FR-04 / UC-03 entry", () => {
     await signIn(); openWorkbench();
     await screen.findByRole("link", { name: "Washroom tap keeps dripping" });
     installMock(createMockApi({ now: () => NOW }).responder);
-    await userEvent.selectOptions(screen.getByLabelText("Status"), "ASSIGNED");
-    await userEvent.click(screen.getByRole("button", { name: "Apply filters" }));
+    await userEvent.click(screen.getByRole("button", { name: /^Assigned$/ }));
     expect(await screen.findByRole("heading", { name: "Log in" })).toBeInTheDocument();
     expect(screen.queryByRole("table", { name: "My assigned tickets" })).not.toBeInTheDocument();
   });

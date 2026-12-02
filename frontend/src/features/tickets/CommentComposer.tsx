@@ -1,5 +1,5 @@
 /**
- * Public comments and admin-only notes (#54, P0 §5.4).
+ * Public comments and admin-only notes (#54, P0 `5.4).
  *
  * The composer exists only when the server's `allowed_actions` says the viewer
  * may comment; a terminal ticket therefore renders a read-only notice and keeps
@@ -81,7 +81,7 @@ export function CommentComposer({ ticket }: { ticket: TicketDetail }) {
       for (const field of ["body", "visibility"] as const) {
         if (error.fields[field]) setError(field, { message: error.fields[field] });
       }
-      // §13.3: a terminal-ticket comment conflict shows the server's message and
+      // `13.3: a terminal-ticket comment conflict shows the server's message and
       // must not refresh the ticket detail. The error stays visible here.
     } finally {
       setPending(false);
@@ -116,7 +116,7 @@ export function CommentComposer({ ticket }: { ticket: TicketDetail }) {
           <option value="ADMIN_ONLY">{VISIBILITY_LABELS.ADMIN_ONLY}</option>
         </SelectField>
       ) : null}
-      <div className="form-actions">
+      <div className="comment-actions">
         <button type="submit" className="primary" disabled={pending}>
           {pending
             ? "Posting…"

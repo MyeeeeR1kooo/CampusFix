@@ -1,14 +1,4 @@
-/**
- * Component layer (logical component inventory).
- * Order follows the inventory so the stylesheet can be audited against it.
- *
- * Visual language: linear strokes, one accent, no decorative icon use.
- *
- * The stylesheet ships complete with the scaffold: the shared component
- * library's TSX (#48's other half, 舒玺悦 — CONVENTIONS.md §1) is built against
- * these class names, so a section whose component does not exist yet (status
- * rail, ticket card, …) is pre-provisioned, not dead code.
- */
+/* Shared controls and page components. */
 
 /* -------------------------------------------------------------------- icons */
 
@@ -37,18 +27,14 @@
   border: 1px solid var(--n-200);
   border-radius: var(--radius-lg);
   padding: var(--space-4);
-  box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
 }
 
 .card > h2 {
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-bold);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--n-500);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-semibold);
   padding-bottom: var(--space-2);
   border-bottom: 1px solid var(--n-200);
 }
@@ -58,9 +44,9 @@
 .badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
-  padding: 0.15rem 0.55rem;
-  border-radius: var(--radius-pill);
+  gap: 0.375rem;
+  padding: 0.125rem var(--space-2);
+  border-radius: var(--radius-sm);
   border: 1px solid var(--muted-line);
   background: var(--muted-bg);
   color: var(--muted);
@@ -69,15 +55,9 @@
   white-space: nowrap;
 }
 
-.badge .icon {
-  width: 0.75rem;
-  height: 0.75rem;
-  stroke-width: 2;
-}
-
 .badge-dot {
-  width: 0.45rem;
-  height: 0.45rem;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
   background: currentColor;
   flex: none;
@@ -126,9 +106,13 @@
 }
 
 .badge-priority-high {
-  background: var(--amber-bg);
-  color: var(--amber);
-  border-color: var(--amber-line);
+  background: var(--accent-50);
+  color: var(--accent-700);
+  border-color: var(--accent-200);
+}
+
+.badge-priority-high .badge-dot {
+  background: var(--accent-500);
 }
 
 .badge-priority-medium,
@@ -165,11 +149,8 @@
 }
 
 .banner-title {
-  font-size: var(--fs-xs);
-  font-weight: var(--fw-bold);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  opacity: 0.9;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
 }
 
 .banner-ref {
@@ -208,7 +189,7 @@
 }
 
 /* A 409 is not an error the user caused, so it reads as a caution and states
-   what happened — never a bare "something went wrong" (§13.3). */
+   what happened — never a bare "something went wrong" (`13.3). */
 .banner-conflict {
   background: var(--amber-bg);
   border-color: var(--amber-line);
@@ -239,7 +220,7 @@
   color: var(--banner-error-ink);
 }
 
-/* A discard is not one of the eight statuses (§4.1), so it gets no status
+/* A discard is not one of the eight statuses (`4.1), so it gets no status
    colour — the semantic set stays closed to those eight.
    Neutral is also the honest read: the ticket was set aside, nothing failed. */
 .banner-discarded {
@@ -255,14 +236,13 @@
 /* ------------------------------------------------------------- empty states */
 
 .empty-state {
-  background: var(--n-25);
-  border: 1px dashed var(--n-300);
+  background: var(--n-0);
+  border: 1px solid var(--n-200);
   border-radius: var(--radius-lg);
-  padding: var(--space-6) var(--space-4);
-  text-align: center;
+  padding: var(--space-5);
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--space-2);
 }
 
@@ -292,7 +272,6 @@
 .empty-action {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: var(--space-2);
 }
 
@@ -420,9 +399,8 @@ button,
   color: var(--n-800);
   text-decoration: none;
   cursor: pointer;
-  box-shadow: var(--shadow-sm);
-  transition: background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease),
-    transform var(--dur-fast) var(--ease), filter var(--dur-fast) var(--ease);
+  transition: background-color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
 }
 
 button:hover:not(:disabled),
@@ -435,17 +413,35 @@ button:active:not(:disabled) {
   transform: translateY(1px);
 }
 
+button.ghost,
+.button.ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--n-700);
+}
+
+button.ghost:hover:not(:disabled),
+.button.ghost:hover {
+  background: var(--n-100);
+  border-color: transparent;
+}
+
+button.ghost-danger:hover:not(:disabled) {
+  background: var(--red-bg);
+  color: var(--red);
+}
+
 button.primary,
 .button.primary {
-  background: linear-gradient(140deg, var(--brand-500), var(--brand-600));
-  border-color: transparent;
+  background: var(--brand-600);
+  border-color: var(--brand-600);
   color: var(--n-0);
 }
 
 button.primary:hover:not(:disabled),
 .button.primary:hover {
-  background: linear-gradient(140deg, var(--brand-500), var(--brand-600));
-  filter: brightness(0.94);
+  background: var(--brand-700);
+  border-color: var(--brand-700);
 }
 
 /* Destructive actions are filled, not outlined: a reversible-looking control
@@ -716,6 +712,38 @@ input[type="radio"] {
   color: var(--brand-700);
 }
 
+/* ----------------------------------------------------------- dispatch queues */
+
+.queue-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  border-bottom: 1px solid var(--n-200);
+}
+
+.queue-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target);
+  margin-bottom: -1px;
+  padding-inline: var(--space-2);
+  border-bottom: 2px solid transparent;
+  color: var(--n-600);
+  font-size: var(--fs-control);
+  font-weight: var(--fw-medium);
+  text-decoration: none;
+}
+
+.queue-nav a:hover {
+  color: var(--n-900);
+}
+
+.queue-nav a[aria-current="page"] {
+  border-bottom-color: var(--brand-600);
+  color: var(--brand-700);
+  font-weight: var(--fw-semibold);
+}
+
 /* -------------------------------------------------------------- filter bar */
 
 .filter-bar {
@@ -723,22 +751,25 @@ input[type="radio"] {
   align-items: flex-end;
   gap: var(--space-3);
   flex-wrap: wrap;
-  background: var(--n-0);
-  border: 1px solid var(--n-200);
-  border-radius: var(--radius-lg);
-  padding: var(--space-3) var(--space-4);
-  box-shadow: var(--shadow-sm);
 }
 
 .filter-bar .field {
-  flex: 1 1 10rem;
+  flex: 0 1 14rem;
   max-width: 14rem;
+  min-width: 0;
 }
 
 .filter-actions {
-  margin-left: auto;
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: var(--space-2);
+}
+
+.filter-clear {
+  background: transparent;
+  border-color: transparent;
+  color: var(--n-600);
 }
 
 /* Not a `.field`: it takes no label-above-control treatment, and it must not
@@ -760,6 +791,107 @@ input[type="radio"] {
   accent-color: var(--brand-600);
 }
 
+.assignment-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.status-segments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border: 1px solid var(--n-200);
+  border-radius: var(--radius-lg);
+  background: var(--n-0);
+}
+
+.status-segments button,
+.status-extra-options button {
+  min-height: 2rem;
+  padding: var(--space-1) var(--space-3);
+  border-color: transparent;
+  background: transparent;
+  color: var(--n-600);
+  white-space: nowrap;
+}
+
+.status-segments button:hover:not(:disabled),
+.status-extra-options button:hover:not(:disabled) {
+  background: var(--n-100);
+  border-color: transparent;
+  color: var(--n-900);
+}
+
+.status-segments button[aria-pressed="true"],
+.status-segments button[aria-pressed="true"]:hover:not(:disabled),
+.status-extra-options button[aria-pressed="true"],
+.status-extra-options button[aria-pressed="true"]:hover:not(:disabled) {
+  background: var(--n-900);
+  color: var(--n-0);
+}
+
+.status-extra {
+  position: relative;
+  min-width: 0;
+}
+
+.status-extra summary,
+.demo-hint summary {
+  cursor: pointer;
+}
+
+.status-extra summary {
+  min-height: 2.625rem;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--n-200);
+  border-radius: var(--radius);
+  background: var(--n-0);
+  color: var(--n-600);
+  font-size: var(--fs-sm);
+}
+
+.status-extra summary:hover,
+.status-extra summary.status-extra-selected {
+  background: var(--n-100);
+  color: var(--n-900);
+}
+
+.status-extra-options {
+  position: absolute;
+  inset-block-start: calc(100% + var(--space-1));
+  inset-inline-start: 0;
+  z-index: 6;
+  min-width: max-content;
+  padding: var(--space-1);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  border: 1px solid var(--n-200);
+  border-radius: var(--radius);
+  background: var(--n-0);
+}
+
+.status-extra-options button {
+  justify-content: flex-start;
+}
+
+.location-picker select,
+.location-form input {
+  font-family: var(--font-mono);
+}
+
+.management-head > div {
+  flex: 1 1 22rem;
+}
+
+.management-head > button {
+  flex: none;
+  align-self: flex-start;
+}
+
 /* ------------------------------------------------------------------ tables */
 
 .table-wrap {
@@ -767,7 +899,6 @@ input[type="radio"] {
   border-radius: var(--radius-lg);
   background: var(--n-0);
   overflow: hidden;
-  box-shadow: var(--shadow-sm);
 }
 
 .data-table {
@@ -777,26 +908,25 @@ input[type="radio"] {
 }
 
 .data-table td {
+  color: var(--n-700);
   overflow-wrap: anywhere;
 }
 
 .data-table th,
 .data-table td {
   text-align: left;
-  padding: 0 var(--space-4);
+  padding: var(--space-2) var(--space-4);
   border-bottom: 1px solid var(--n-200);
   vertical-align: middle;
   height: 2.75rem;
 }
 
 .data-table th {
-  background: var(--n-100);
+  background: var(--n-25);
   height: 2.5rem;
-  font-size: var(--fs-micro);
-  font-weight: var(--fw-bold);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--n-500);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--n-600);
   white-space: nowrap;
 }
 
@@ -804,8 +934,14 @@ input[type="radio"] {
   border-bottom: 0;
 }
 
-.data-table tbody tr:hover td {
+.data-table tbody tr:hover td,
+.data-table tbody tr:focus-within td {
   background: var(--n-25);
+}
+
+.data-table td[colspan] {
+  padding-block: var(--space-4);
+  color: var(--n-600);
 }
 
 /* Applied only where the table is actually wired to open the ticket: a pointer
@@ -819,7 +955,13 @@ input[type="radio"] {
   text-decoration: none;
 }
 
-.data-table a:hover {
+.data-table .cell-primary a {
+  color: var(--n-900);
+}
+
+.data-table a:hover,
+.data-table .cell-primary a:hover {
+  color: var(--brand-700);
   text-decoration: underline;
 }
 
@@ -859,7 +1001,6 @@ input[type="radio"] {
   background: var(--n-0);
   border: 1px solid var(--n-200);
   border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-lg);
   width: 100%;
   max-width: 30rem;
   /* Auto margins, on the same reasoning as align-items: flex-start above.
@@ -935,472 +1076,347 @@ input[type="radio"] {
   border-top: 1px solid var(--n-200);
 }
 
-/* -------------------------------------------------------------- status rail
-   Renders the binding header rule (Baseline §13.3) as a six-step progress
-   track instead of a line of text:
-   what happened, what is happening, and what has not happened yet are three
-   different visual states, so "where am I" is answered by shape, not reading.
+/* ------------------------------------------------------------- ticket detail */
 
-   Semantics: <ol> with aria-current="step" on the live step. Colour is always
-   reinforced by the step name and, for the live step, by the owner. */
+.ticket-header {
+  display: grid;
+  gap: var(--space-4);
+}
 
-.status-rail {
-  background: var(--n-0);
+.ticket-metadata {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px;
+  margin: 0;
+  overflow: hidden;
   border: 1px solid var(--n-200);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
-  padding: var(--space-4);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-}
-
-.rail {
-  display: flex;
-  align-items: flex-start;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.rail-step {
-  flex: 1 1 0;
-  min-width: 0;
-  display: grid;
-  justify-items: center;
-  gap: var(--space-2);
-  text-align: center;
-  position: relative;
-}
-
-.rail-line {
-  position: absolute;
-  top: 0.625rem;
-  left: 50%;
-  width: 100%;
-  height: 2px;
   background: var(--n-200);
 }
 
-.rail-step:last-child .rail-line {
-  display: none;
-}
-
-.rail-step-done .rail-line {
-  background: var(--brand-200);
-}
-
-.rail-dot {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  width: 1.375rem;
-  height: 1.375rem;
-  border-radius: 50%;
-  border: 2px solid var(--n-300);
+.ticket-metadata > div {
+  flex: 1 1 10rem;
+  min-width: 0;
+  padding: var(--space-3) var(--space-4);
   background: var(--n-0);
-  color: var(--n-500);
-  font-size: 0.625rem;
-  font-weight: var(--fw-bold);
 }
 
-.rail-dot .icon {
-  width: 0.75rem;
-  height: 0.75rem;
-  stroke-width: 2.5;
-}
-
-.rail-step-done .rail-dot {
-  background: var(--brand-600);
-  border-color: var(--brand-600);
-  color: var(--n-0);
-}
-
-/* The live step is the accent's one job: "this is where the ticket is". */
-.rail-step-current .rail-dot {
-  background: var(--accent-50);
-  border-color: var(--accent-500);
-  color: var(--accent-700);
-  box-shadow: 0 0 0 4px var(--ring-current);
-}
-
-.rail-name {
+.ticket-metadata dt,
+.strip-key {
+  color: var(--n-600);
   font-size: var(--fs-xs);
-  font-weight: var(--fw-semibold);
-  color: var(--n-500);
-  line-height: 1.3;
-}
-
-.rail-step-done .rail-name,
-.rail-step-current .rail-name {
-  color: var(--n-900);
-}
-
-.rail-who {
-  font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  color: var(--n-500);
-  line-height: 1.3;
-}
-
-.rail-step-current .rail-who {
-  color: var(--accent-700);
-  font-weight: var(--fw-semibold);
-}
-
-/* The timestamp sits under the actor so the six columns stay narrow. */
-.rail-when {
-  display: block;
-  color: var(--n-500);
-  font-weight: var(--fw-regular);
-}
-
-/* Terminal branches: the rail stops where the ticket stopped and the steps it
-   can never reach are struck through, so "no further action" is structural. */
-.rail-step-failed .rail-dot {
-  background: var(--red);
-  border-color: var(--red);
-  color: var(--n-0);
-}
-
-.rail-step-failed .rail-name {
-  color: var(--red);
-}
-
-.rail-step-cancelled .rail-dot {
-  background: var(--muted);
-  border-color: var(--muted);
-  color: var(--n-0);
-}
-
-.rail-step-dead {
-  opacity: 0.45;
-}
-
-.rail-step-dead .rail-name {
-  text-decoration: line-through;
-}
-
-/* Rework is an event, not a status: it shows as a badge on the repair step. */
-.rail-rework {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.2rem;
-  padding: 0 0.35rem;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--amber-line);
-  background: var(--amber-bg);
-  color: var(--amber);
-  font-size: 0.625rem;
-  font-weight: var(--fw-bold);
-  white-space: nowrap;
-}
-
-/* The compact variant is the list-row form. */
-.rail-compact .rail-dot {
-  width: 0.5rem;
-  height: 0.5rem;
-  border-width: 2px;
-}
-
-.rail-compact .rail-dot .icon {
-  display: none;
-}
-
-.rail-compact .rail-line {
-  top: 0.25rem;
-}
-
-.rail-compact .rail-name {
-  font-size: var(--fs-micro);
   font-weight: var(--fw-medium);
 }
 
-/* Owner / next-actor row, beneath the track (§13.3). */
-.rail-summary {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  flex-wrap: wrap;
-  padding-top: var(--space-3);
-  border-top: 1px dashed var(--n-200);
+.ticket-metadata dd {
+  margin: var(--space-1) 0 0;
+  color: var(--n-900);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  overflow-wrap: anywhere;
 }
 
-.rail-summary-badges {
+.location-path {
   display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
   flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--n-600);
 }
 
-.strip-item {
+.location-step {
   display: inline-flex;
-  align-items: baseline;
-  gap: var(--space-2);
+  align-items: center;
+  gap: var(--space-1);
   min-width: 0;
 }
 
-.strip-key {
-  font-size: var(--fs-micro);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--n-500);
-  font-weight: var(--fw-bold);
+.coordinate {
+  display: inline-block;
+  max-width: 100%;
+  padding: 1px var(--space-1);
+  border: 1px solid var(--n-200);
+  border-radius: var(--radius-sm);
+  background: var(--n-50);
+  color: var(--n-900);
+  font-size: var(--fs-xs);
+  overflow-wrap: anywhere;
+}
+
+.status-rail {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.rail-summary,
+.rail-summary-badges,
+.strip-item {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.rail-summary {
+  gap: var(--space-2) var(--space-5);
 }
 
 .strip-value {
-  font-weight: var(--fw-medium);
-  font-size: var(--fs-sm);
-}
-
-.strip-next {
-  margin-left: auto;
-}
-
-.strip-next .strip-value {
   color: var(--n-900);
-  font-weight: var(--fw-semibold);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  overflow-wrap: anywhere;
 }
 
-/* The viewer's turn is called out, so the action zone beneath needs no search
-   (Baseline §13.3's next-responsibility rule). */
-.next-you {
-  display: inline-flex;
+.action-strip {
+  display: flex;
   align-items: center;
-  gap: 0.3rem;
-  padding: 0.1rem 0.5rem;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--accent-200);
-  background: var(--accent-50);
-  color: var(--accent-700);
-  font-size: var(--fs-micro);
-  font-weight: var(--fw-bold);
-  white-space: nowrap;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--n-200);
+  border-inline-start: 3px solid var(--n-300);
+  border-radius: var(--radius-lg);
+  background: var(--n-0);
 }
 
-/* ------------------------------------------------------------- action zone */
+.action-strip-current {
+  border-inline-start-color: var(--accent-500);
+  background: var(--accent-50);
+}
+
+.action-strip-copy {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.action-strip-copy strong {
+  font-weight: var(--fw-semibold);
+  overflow-wrap: anywhere;
+}
 
 .action-zone {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-}
-
-.action-panel {
-  background: var(--n-0);
-  border: 1px solid var(--n-200);
-  border-left: 3px solid var(--accent-500);
-  border-radius: var(--radius-lg);
-  padding: var(--space-4);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  box-shadow: var(--shadow-sm);
-}
-
-/* The comment box: a textarea field, a visibility fieldset and the Post button.
-   The class had no rule at all, so this was one plain block container and its
-   three children touched each other with zero separation — the only defect in
-   this wave that was visible at every viewport width, not just wide ones. */
-.composer {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-}
-
-.action-panel-verdict {
-  border-left-color: var(--green);
-}
-
-.action-panel h2 {
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-bold);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--n-500);
-}
-
-.action-hint {
-  color: var(--n-600);
-  font-size: var(--fs-sm);
+  min-width: 0;
 }
 
 .action-buttons {
   display: flex;
-  gap: var(--space-2);
   flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
 }
-
-.action-zone .action-panel button.primary {
-  align-self: flex-start;
-}
-
-/* ----------------------------------------------------------------- detail */
 
 .detail-description {
-  white-space: pre-wrap;
-}
-
-.detail-facts {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
-  gap: var(--space-3);
-  margin: 0;
-}
-
-.detail-facts dt {
-  font-size: var(--fs-micro);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--n-500);
-  font-weight: var(--fw-bold);
-}
-
-.detail-facts dd {
-  margin: var(--space-1) 0 0;
-}
-
-/* --------------------------------------------------------------- timeline */
-
-.timeline {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-}
-
-.timeline-item {
-  display: grid;
-  grid-template-columns: 1rem 1fr;
-  gap: var(--space-3);
-  padding: var(--space-3) 0;
-  border-bottom: 1px dashed var(--n-200);
-}
-
-.timeline-item:last-child {
-  border-bottom: 0;
-}
-
-.timeline-marker {
-  width: 0.6rem;
-  height: 0.6rem;
-  margin-top: 0.35rem;
-  border-radius: 50%;
-  background: var(--n-300);
-  justify-self: center;
-}
-
-/* `.timeline-item` is a `1rem 1fr` grid, and a grid item's `min-width` defaults
-   to `auto` — so one long unbreakable token in a comment body (a URL, a path)
-   would widen the `1fr` track past the card instead of overflowing inside it.
-   This class had no rule at all until the class census caught it. */
-.timeline-content {
-  min-width: 0;
-}
-
-.timeline-comment .timeline-marker {
-  background: var(--brand-600);
-}
-
-.timeline-meta {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-size: var(--fs-xs);
-  color: var(--n-500);
-  flex-wrap: wrap;
-}
-
-.timeline-actor {
-  font-weight: var(--fw-semibold);
-  color: var(--n-600);
-}
-
-.timeline-text {
-  font-size: var(--fs-control);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-}
-
-.timeline-transition {
-  color: var(--n-600);
-  font-size: var(--fs-sm);
-}
-
-.timeline-note {
-  color: var(--n-700);
-  background: var(--n-50);
-  border: 1px solid var(--n-200);
-  border-radius: var(--radius);
-  padding: var(--space-2);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 
-/* #48 development examples use the same component styles as the application. */
-.preview-main {
+.assignment-history .table-wrap {
+  border: 0;
+  border-radius: 0;
+}
+
+.assignment-history .data-table th,
+.assignment-history .data-table td {
+  height: 2.25rem;
+  padding: var(--space-1) var(--space-2);
+}
+
+.assignment-history time {
+  font-size: var(--fs-xs);
+}
+
+/* ---------------------------------------------------------------- timeline */
+
+.ticket-timeline {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
-  max-width: 72rem;
-  margin: 0 auto;
-  padding: var(--space-4);
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.timeline-scroll {
+  min-height: 0;
+}
+
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 var(--space-3);
+}
+
+.timeline-item {
+  position: relative;
+  padding: 0 0 var(--space-3) var(--space-4);
+  border-left: 1px solid var(--n-200);
+  min-width: 0;
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+  border-left-color: transparent;
+}
+
+.timeline-marker {
+  position: absolute;
+  left: -3.5px;
+  top: 0.375rem;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--n-500);
+}
+
+.timeline-comment .timeline-marker {
+  background: var(--n-900);
+}
+
+.timeline-content {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.timeline-event-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content 0.625rem;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 1.5rem;
+  color: var(--n-600);
+  font-size: var(--fs-xs);
+  list-style: none;
+  cursor: pointer;
+}
+
+.timeline-event-line::-webkit-details-marker {
+  display: none;
+}
+
+.timeline-event-line strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.timeline-disclosure[open] .timeline-event-line strong {
+  white-space: normal;
+}
+
+.timeline-event-line .icon {
+  width: 0.625rem;
+  height: 0.625rem;
+}
+
+.timeline-disclosure[open] .timeline-event-line .icon {
+  transform: rotate(180deg);
+}
+
+.timeline-event-details,
+.timeline-meta {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px var(--space-2);
+  color: var(--n-600);
+  font-size: var(--fs-xs);
+}
+
+.timeline-event-line strong,
+.timeline-meta strong {
+  font-weight: var(--fw-semibold);
+}
+
+.timeline-meta strong {
+  color: var(--n-800);
+}
+
+.timeline-event-details {
+  padding-block: var(--space-1);
+}
+
+.timeline-event-line time,
+.timeline-meta time {
+  color: var(--n-500);
+  font-size: var(--fs-micro);
+}
+
+.timeline-transition,
+.timeline-note {
+  color: var(--n-600);
+  font-size: var(--fs-xs);
+}
+
+.timeline-transition::before {
+  content: "·";
+  margin-right: var(--space-1);
+}
+
+.timeline-note {
+  margin-top: var(--space-1);
+  white-space: pre-wrap;
+}
+
+.timeline-comment > .timeline-content {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--n-200);
+  border-radius: var(--radius);
+  background: var(--n-0);
+}
+
+.timeline-internal > .timeline-content {
+  border-color: var(--amber-line);
+  background: var(--amber-bg);
 }
 
 .timeline-comment-body {
-  background: var(--brand-50);
-  border: 1px solid var(--brand-100);
-  border-radius: var(--radius);
-  padding: var(--space-3);
-}
-
-/* Internal notes are admin-only (DM-03); the tint plus the explicit tag means
-   an admin can never mistake one for something the reporter can see. */
-.timeline-internal {
-  background: var(--muted-bg);
-  border: 1px solid var(--muted-line);
-  border-radius: var(--radius);
-  padding-left: var(--space-3);
-  padding-right: var(--space-3);
+  margin-top: var(--space-1);
+  color: var(--n-800);
+  font-size: var(--fs-sm);
+  white-space: pre-wrap;
 }
 
 .tag {
   display: inline-block;
-  font-size: var(--fs-micro);
-  font-weight: var(--fw-bold);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding: 0.1rem 0.4rem;
-  border-radius: var(--radius-sm);
+  padding: 1px var(--space-1);
   border: 1px solid currentColor;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  font-weight: var(--fw-medium);
 }
 
 .tag-internal {
-  color: var(--muted);
+  color: var(--amber);
 }
 
-.tag-active {
-  color: var(--green);
-  border-color: var(--green-line);
-  background: var(--green-bg);
+.comment-dock {
+  flex: none;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--n-200);
+  background: var(--n-0);
 }
 
-.tag-inactive {
-  color: var(--n-500);
-  border-color: var(--n-300);
-  background: var(--n-100);
+.comment-dock:empty {
+  display: none;
+}
+
+.composer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.composer textarea {
+  min-height: 3.75rem;
+}
+
+.comment-actions {
+  display: flex;
+  justify-content: flex-end;
 }
 
 /* ---------------------------------------------------------------- gallery */
-
-.gallery-groups {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-}
 
 /* The design notes documented the container but never the group inside it, so the
    group's heading sat directly on top of its thumbnail grid. */
@@ -1451,147 +1467,287 @@ input[type="radio"] {
   font-size: var(--fs-xs);
 }
 
+.photo-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 6rem;
+  padding: var(--space-3);
+  border: 1px dashed var(--n-300);
+  border-radius: var(--radius);
+  background: var(--n-25);
+  color: var(--n-600);
+  font-size: var(--fs-xs);
+  text-align: center;
+}
+
+.gallery-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
 /* -------------------------------------------------------------- analytics */
 
-.stat-cards {
+.metric-strip {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
-  gap: var(--space-4);
-  /* This row opts out of the wide band, and the reason is a count, not a taste:
-     ANA-01 funds exactly two cards, `auto-fit` collapses the empty tracks, so two
-     items always fill whatever row they are given — 944px each at a 1920px band,
-     which is the same defect at a larger radius. Inventing a third card to fill
-     the row is barred by the 0-unjustified-elements rule, so the row declines
-     it instead. The width relief goes to
-     `.distribution-grid`, which has three widgets and a 1fr bar that genuinely
-     reads better longer. */
-  max-width: var(--page-max);
-  margin-inline: auto;
-}
-
-.stat-card {
-  background: var(--n-0);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   border: 1px solid var(--n-200);
-  border-bottom: 3px solid var(--brand-600);
   border-radius: var(--radius-lg);
-  padding: var(--space-4);
-  box-shadow: var(--shadow-sm);
+  background: var(--n-0);
 }
 
-.stat-card-closed {
-  border-bottom-color: var(--green);
+.metric {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+  padding: var(--space-4) var(--space-5);
 }
 
-.stat-card-duration {
-  border-bottom-color: var(--accent-500);
+.metric + .metric {
+  border-inline-start: 1px solid var(--n-200);
 }
 
-.stat-card-backlog {
-  border-bottom-color: var(--red);
-}
-
-/* The card's label keeps its heading semantics but reads as a caption, so the
-   number is the only thing competing for attention. */
-.stat-card > h2 {
+.metric h2 {
   font-size: var(--fs-sm);
-  font-weight: var(--fw-semibold);
-  color: var(--n-500);
 }
 
-.stat-value {
+.metric-value,
+.distribution-count {
   font-family: var(--font-mono);
-  font-size: 1.875rem;
-  font-weight: var(--fw-bold);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  margin: var(--space-2) 0 0;
   font-variant-numeric: tabular-nums;
-  color: var(--n-900);
 }
 
-.stat-note {
+.metric-value {
+  color: var(--n-900);
+  font-size: 2.25rem;
+  font-weight: var(--fw-medium);
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+}
+
+.metric-note {
+  color: var(--n-600);
   font-size: var(--fs-xs);
-  color: var(--n-500);
-  margin-top: var(--space-1);
 }
 
 .distribution-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
-  gap: var(--space-4);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: var(--space-3);
+}
+
+.distribution-card {
+  min-width: 0;
 }
 
 .distribution {
+  display: grid;
+  gap: var(--space-1);
   list-style: none;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
 }
 
 .distribution-row {
   display: grid;
-  /* 9rem was one status label short: "Pending Confirmation" wrapped at 0.875rem,
-     which made the tallest bar in the distribution the only two-line one. */
-  grid-template-columns: minmax(7rem, 11rem) 1fr 2.5rem;
+  grid-template-columns: minmax(5rem, 1.4fr) minmax(1rem, 1fr) 2ch;
   align-items: center;
-  gap: var(--space-3);
-  font-size: var(--fs-sm);
+  gap: var(--space-2);
+  font-size: var(--fs-xs);
 }
 
 .distribution-label {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-1);
   min-width: 0;
+  color: var(--n-700);
+  overflow-wrap: anywhere;
+}
+
+.distribution-building .distribution-label {
+  font-family: var(--font-mono);
+}
+
+.distribution-dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border: 0;
+  border-radius: 50%;
+  background: currentColor;
 }
 
 .distribution-bar {
-  display: block;
-  height: 0.5rem;
-  border-radius: var(--radius-pill);
-  background: var(--n-100);
+  height: 4px;
   overflow: hidden;
+  border-radius: 2px;
+  background: var(--n-100);
 }
 
 .distribution-fill {
   display: block;
   height: 100%;
-  border-radius: var(--radius-pill);
-  background: var(--brand-500);
+  background: var(--n-700);
 }
 
 .distribution-count {
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-  font-weight: var(--fw-semibold);
+  justify-self: end;
+  color: var(--n-700);
+}
+
+.trend-heading,
+.trend-legend,
+.trend-legend span {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.trend-heading {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+}
+
+.trend-legend {
+  gap: var(--space-3);
   color: var(--n-600);
+  font-size: var(--fs-xs);
 }
 
-.trend-table-wrap {
-  overflow-x: auto;
+.trend-legend i {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
 }
 
-.trend-bars {
-  display: inline-flex;
-  align-items: end;
-  gap: 0.2rem;
-  width: 2rem;
-  height: 2rem;
-  vertical-align: middle;
+.trend-chart {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: var(--space-2);
+  height: 15rem;
+  min-width: 0;
+  padding-top: var(--space-3);
+  padding-bottom: var(--space-5);
+}
+
+.trend-scale,
+.trend-plot {
+  position: relative;
+  min-width: 0;
+}
+
+.trend-scale > span {
+  position: absolute;
+  right: 0;
+  transform: translateY(50%);
+  color: var(--n-600);
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+}
+
+.trend-plot {
+  display: grid;
+}
+
+.trend-gridline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--n-200);
+  pointer-events: none;
+}
+
+.trend-day {
+  position: relative;
+  min-width: 0;
+}
+
+.trend-day:hover,
+.trend-day:focus-visible {
+  z-index: 2;
+  outline-offset: 0;
+  background: var(--n-50);
+}
+
+.trend-pair {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(1px, 0.2vw, 3px);
+  pointer-events: none;
 }
 
 .trend-bar {
-  display: block;
-  width: 0.7rem;
-  min-height: 0;
-  border-radius: 0.15rem 0.15rem 0 0;
+  width: min(33%, 0.625rem);
+  border-radius: 2px 2px 0 0;
 }
 
 .trend-bar-created {
-  background: var(--brand-500);
+  background: var(--n-900);
 }
 
 .trend-bar-closed {
   background: var(--green);
+}
+
+.trend-date {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + var(--space-1));
+  transform: translateX(-50%);
+  color: var(--n-600);
+  font-size: var(--fs-micro);
+  white-space: nowrap;
+}
+
+.trend-day:first-of-type .trend-date {
+  left: 0;
+  transform: none;
+}
+
+.trend-day:last-of-type .trend-date {
+  right: 0;
+  left: auto;
+  transform: none;
+}
+
+.trend-tooltip {
+  position: absolute;
+  top: var(--space-2);
+  gap: var(--space-1);
+  width: 9rem;
+  padding: var(--space-2);
+  border: 1px solid var(--n-300);
+  border-radius: var(--radius);
+  background: var(--n-0);
+  color: var(--n-800);
+  font-size: var(--fs-xs);
+  display: none;
+  pointer-events: none;
+}
+
+.trend-tooltip > span {
+  display: flex;
+  justify-content: space-between;
+}
+
+.trend-tooltip time,
+.trend-tooltip b {
+  font-family: var(--font-mono);
+}
+
+.trend-day:hover .trend-tooltip,
+.trend-day:focus-visible .trend-tooltip {
+  display: grid;
 }
 
 /* ----------------------------------------------------------------- toasts */
@@ -1614,7 +1770,6 @@ input[type="radio"] {
   gap: var(--space-3);
   padding: var(--space-3) var(--space-4);
   border-radius: var(--radius);
-  box-shadow: var(--shadow-md);
   border: 1px solid var(--n-200);
   border-left: 3px solid var(--brand-600);
   background: var(--n-0);
@@ -1686,110 +1841,117 @@ input[type="radio"] {
 
 /* ------------------------------------------------------------------ login */
 
-/* Two panels: the brand narrative answers "what is this system for" before the
-   form asks for anything, which is the only onboarding the first page offers
-   (§13.1 lists no welcome screen). */
 .login-page {
   min-height: 100vh;
+  min-height: 100dvh;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  background: var(--n-50);
-  /* The 50/50 split stays; what goes is the unbounded scaling. With no
-     cap anywhere on the ancestor chain the two panels widened linearly with the
-     viewport forever while the card inside stayed pinned to a rem measure, so the
-     empties grew on both sides of both panels.
-     `--page-max` is reused rather than a new token: one login band is one page
-     width, and the two numbers would have to move together anyway. No border or
-     shadow — `.login-panel`'s gradient already draws the edge, and --shadow-lg is
-     reserved for 浮层. */
-  max-width: var(--page-max);
-  margin-inline: auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .login-panel {
   display: flex;
   flex-direction: column;
   justify-content: center;
+  align-items: flex-start;
   gap: var(--space-4);
-  /* Inset from the band's outer edge (was --space-6): the block was flush left
-     in a panel twice its width, which is the same asymmetric-dead-space read this
-     whole wave is about. */
-  padding: var(--space-7);
-  background: linear-gradient(150deg, var(--brand-50), var(--n-50) 55%, var(--accent-50));
+  padding: clamp(var(--space-6), 6vw, 6rem);
+  background-color: #141413;
+  background-image:
+    linear-gradient(rgb(255 255 255 / 5%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 5%) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--n-50);
+}
+
+.login-panel .brand-mark {
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+.login-panel .brand-mark svg {
+  width: 1.375rem;
+  height: 1.375rem;
 }
 
 .login-panel h1 {
-  font-size: var(--fs-display);
-  font-weight: var(--fw-bold);
-  letter-spacing: -0.02em;
-  /* The left panel was measures-starved, not content-starved: a 22ch headline
-     cannot fill a 600px half no matter how wide the window gets, so the panel
-     read as empty while the text was correctly set. This pass raises both
-     measures to what the capped panel can actually hold. */
-  max-width: 28ch;
+  font-size: clamp(var(--fs-h1), 6vw, var(--fs-display));
+  letter-spacing: -0.055em;
 }
 
 .login-lede {
-  color: var(--n-600);
-  max-width: 46ch;
+  max-width: 34ch;
+  color: #c9c9c0;
+  font-size: clamp(var(--fs-sm), 1.5vw, 1.125rem);
 }
 
 .login-points {
+  width: 100%;
+  max-width: 38rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
   list-style: none;
-  margin: var(--space-2) 0 0;
+  margin: var(--space-5) 0 0;
   padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  font-size: var(--fs-sm);
-  color: var(--n-700);
 }
 
 .login-points li {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+  padding-top: var(--space-3);
+  padding-right: var(--space-2);
+  border-top: 1px solid #51514a;
+  color: #c9c9c0;
+  font-size: var(--fs-xs);
+  overflow-wrap: anywhere;
 }
 
-.login-points .icon {
-  color: var(--brand-600);
+.login-points strong {
+  color: var(--n-50);
+  font-weight: var(--fw-semibold);
+}
+
+.login-points li:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  top: var(--space-3);
+  right: 0;
+  color: #8a8a81;
+  font-family: var(--font-mono);
 }
 
 .login-side {
   display: grid;
   place-items: center;
-  padding: var(--space-6) var(--space-4);
+  min-width: 0;
+  padding: clamp(var(--space-5), 5vw, var(--space-7));
 }
 
 .login-card {
-  width: 100%;
-  /* 28rem from 24. `place-items: center` on `.login-side`
-     means the card's measure *is* the panel's empties: at 24rem in a 1920px
-     right half it floated with 272px of nothing on each side. */
-  max-width: 28rem;
-  background: var(--n-0);
-  border: 1px solid var(--n-200);
-  border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-md);
-  padding: var(--space-5);
-  display: flex;
-  flex-direction: column;
+  display: grid;
   gap: var(--space-4);
+  width: 100%;
+  max-width: 27rem;
 }
 
 .login-head h2 {
-  font-size: var(--fs-h2);
+  font-size: var(--fs-h1);
+  letter-spacing: -0.03em;
 }
 
-.login-sub {
-  color: var(--n-600);
+.login-card .login-emergency {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--red-line);
+  border-inline-start: 3px solid var(--red);
+  background: var(--red-bg);
+  color: var(--banner-error-ink);
   font-size: var(--fs-sm);
-  margin-top: var(--space-1);
 }
 
 .login-card form {
-  display: flex;
-  flex-direction: column;
+  display: grid;
   gap: var(--space-3);
 }
 
@@ -1800,164 +1962,169 @@ input[type="radio"] {
   margin-top: var(--space-1);
 }
 
-/* --------------------------------------------------------- demo accounts
-   The login page's #47 panel. Quiet on purpose: it answers "which account do I type"
-   and must not compete with the form for attention. Only the three seeded emails are
-   listed — a printed password would be a guess, because the seed reads them from env. */
-
 .demo-hint {
-  border-top: 1px solid var(--n-200);
-  padding-top: var(--space-3);
-  font-size: var(--fs-sm);
+  border: 1px solid var(--n-200);
+  border-radius: var(--radius);
+  background: var(--n-0);
   color: var(--n-600);
+  font-size: var(--fs-xs);
+}
+
+.demo-hint summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  list-style: none;
+  color: var(--n-800);
+}
+
+.demo-hint summary:hover {
+  background: var(--n-25);
+}
+
+.demo-hint summary::-webkit-details-marker {
+  display: none;
 }
 
 .demo-hint h2 {
-  font-size: var(--fs-micro);
-  font-weight: var(--fw-bold);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--n-500);
-  margin-bottom: var(--space-2);
+  font-size: var(--fs-sm);
+}
+
+.demo-hint details[open] summary .icon {
+  transform: rotate(180deg);
+}
+
+.demo-content {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-top: 1px solid var(--n-200);
 }
 
 .demo-hint ul {
-  list-style: none;
-  margin: 0 0 var(--space-2);
-  padding: 0;
-  display: flex;
-  flex-direction: column;
+  display: grid;
   gap: var(--space-1);
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
-/* ----------------------------------------------------------- ticket card
-   The reporter's and technician's list form. It replaces a table row where the
-   reader has few rows and one question ("where is it now?"), so the card can
-   afford to answer that question inline instead of in another column. */
+.demo-hint code {
+  font-size: var(--fs-xs);
+  overflow-wrap: anywhere;
+}
+
+/* ------------------------------------------------------------ reporter cards */
+
+.ticket-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: var(--space-3);
+}
 
 .ticket-card {
-  background: var(--n-0);
+  min-width: 0;
   border: 1px solid var(--n-200);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
-  padding: var(--space-4);
+  background: var(--n-0);
+  transition: border-color var(--dur-fast) var(--ease);
+}
+
+.ticket-card:hover,
+.ticket-card:focus-within {
+  border-color: var(--n-500);
+}
+
+.ticket-card-current {
+  border-inline-start: 3px solid var(--accent-500);
+}
+
+.ticket-card-terminal {
+  border-color: var(--n-200);
+  background: var(--n-25);
+}
+
+.ticket-card-link {
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
-  transition: box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease);
-}
-
-.ticket-card:hover {
-  box-shadow: var(--shadow-md);
-  transform: translateY(-1px);
-}
-
-/* Reduced motion for the two transform-based affordances that are NOT
-   animations — the 1px button press and the 1px card lift. The earlier
-   reduced-motion blocks cover only the toast and the shimmer, so this block
-   is a strengthening, not a fix.
-   It zeroes the duration rather than the transform: a 1px displacement is not
-   a vestibular trigger, and `transform: none` here would delete the only press
-   feedback a button has (nothing else changes on :active), trading a motion
-   nobody is harmed by for feedback the keyboard- and pointer-impaired rely on.
-   Snapping means the state still reads, just without travel. */
-@media (prefers-reduced-motion: reduce) {
-  button,
-  .button,
-  .ticket-card {
-    transition-duration: 0.01ms;
-  }
-}
-
-/* Work that is actively moving gets the accent edge — it is the row the
-   technician should open first, the "your turn" meaning the token sheet
-   reserves the accent for. */
-.ticket-card-active {
-  border-left: 3px solid var(--accent-500);
-}
-
-.ticket-card-head {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  flex-wrap: wrap;
-}
-
-.ticket-card-code {
-  margin-left: auto;
-  font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  color: var(--n-500);
-}
-
-.ticket-card-title {
-  font-size: var(--fs-h3);
-  font-weight: var(--fw-semibold);
+  height: 100%;
+  min-width: 0;
+  padding: var(--space-4);
+  border-radius: inherit;
   color: var(--n-900);
   text-decoration: none;
 }
 
-a.ticket-card-title:hover {
-  color: var(--brand-600);
-  text-decoration: underline;
+.ticket-card-head,
+.ticket-card-status {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
 }
 
-.ticket-card-meta {
-  font-size: var(--fs-sm);
+.ticket-card-head {
+  justify-content: space-between;
+}
+
+.ticket-card-code {
   color: var(--n-600);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  overflow-wrap: anywhere;
 }
 
-.ticket-card-rail {
-  padding-top: var(--space-3);
-  border-top: 1px dashed var(--n-200);
+.ticket-card-arrow {
+  color: var(--n-500);
+  font-size: var(--fs-h3);
+  line-height: 1;
+  transition: transform var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+.ticket-card-link:hover .ticket-card-arrow,
+.ticket-card-link:focus-visible .ticket-card-arrow {
+  color: var(--n-900);
+  transform: translate(2px, -2px);
+}
+
+.ticket-card-title {
+  color: var(--n-900);
+  font-size: var(--fs-h3);
+  overflow-wrap: anywhere;
+}
+
+.ticket-card-meta,
+.ticket-card-next {
+  color: var(--n-600);
+  font-size: var(--fs-xs);
+  overflow-wrap: anywhere;
 }
 
 .ticket-card-next {
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-semibold);
+  font-weight: var(--fw-medium);
+}
+
+.ticket-card-current .ticket-card-next {
   color: var(--accent-700);
 }
 
-.ticket-card-foot {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  flex-wrap: wrap;
-  padding-top: var(--space-2);
+.ticket-card-terminal .ticket-card-title {
+  color: var(--n-600);
 }
 
-.ticket-card-foot .button,
-.ticket-card-foot button {
-  /* An action is as wide as its label. `flex: 1 1 12rem` let a lone "Open work
-     order" claim the whole card, which in a single-column wide band was a
-     1296px solid blue bar. No `max-width` here: it would
-     survive responsive.css's phone override of `width: 100%` and stop these
-     buttons being thumb-reachable between 400 and 480px. */
-  flex: 0 1 auto;
-  min-width: 12rem;
-}
+@media (prefers-reduced-motion: reduce) {
+  button,
+  .button,
+  .ticket-card,
+  .ticket-card-arrow {
+    transition-duration: 0.01ms;
+  }
 
-/* `.group-heading` used to sit here. It had no consumer and never had one: the
-   technician workbench's *ordering* (active first, then outcomes) is a server
-   decision the page deliberately does not repeat, and the visual grouping this
-   rule belonged to came from a local draft that its own later notes treat as
-   superseded. Deleted rather than wired up — client-side grouping would be the
-   page re-deriving a server decision. */
-
-.ticket-cards {
-  /* Multi-column, deliberately expressed as an
-     intrinsic track size rather than as a media query: it adds no breakpoint, so
-     it cannot collide with the two rail bands in responsive.css. 2-up from
-     ~944px, 3-up from ~1648, 4-up from ~1888.
-     The max is `1fr`, not a fixed cap, and that is load-bearing: with a 36rem
-     ceiling the row stops growing before the container does, so a ~700px content
-     box would hold one 576px card and 124px of dead space on its right — this
-     report's own defect, reintroduced at tablet width. Equal-width tracks always
-     fill their row.
-     `min(100%, 28rem)` is what keeps a 375px viewport from overflowing
-     horizontally — a bare `28rem` minimum is wider than the page.
-     Recovering width is only worth doing if content moves into it. */
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
-  gap: var(--space-4);
+  .ticket-card-link:hover .ticket-card-arrow,
+  .ticket-card-link:focus-visible .ticket-card-arrow {
+    transform: none;
+  }
 }

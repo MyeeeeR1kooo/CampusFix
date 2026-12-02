@@ -1,17 +1,4 @@
-/**
- * Base layer: reset, typography, focus, utilities and the application shell.
- *
- * The shell is a two-tier header:
- *   tier 1 — identity: brand, current role, account, logout
- *   tier 2 — tasks:    the role's navigation, with the reporter's primary
- *                      action rendered as a call to action rather than a link
- * On phones the task tier is replaced by a bottom tab bar, so the
- * primary actions stay inside the thumb zone.
- *
- * Both tiers live inside the same <nav aria-label="Main"> because they are one
- * navigation model; the mobile tab bar is a separate <nav> and only one of the
- * two is ever visible.
- */
+/* Reset, typography, focus and the role-based application shell. */
 
 *,
 *::before,
@@ -42,13 +29,14 @@ h1,
 h2,
 h3 {
   line-height: var(--lh-tight);
-  letter-spacing: -0.01em;
   margin: 0;
 }
 
 h1 {
   font-size: var(--fs-h1);
-  font-weight: var(--fw-bold);
+  font-weight: var(--fw-semibold);
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
 }
 
 h2 {
@@ -69,9 +57,8 @@ a {
   color: var(--brand-600);
 }
 
-/* Ticket codes and statistic values are the two places where aligned digits
-   matter, so they are the only places the monospace face is used. */
 code,
+time,
 .ticket-code,
 .mono {
   font-family: var(--font-mono);
@@ -124,131 +111,51 @@ code {
 
 /* -------------------------------------------------------------------- shell */
 
-/* Two tracks from 1024px up: the rail takes the first and the identity bar +
-   content share the other. Below that the grid has one track
-   and the rail is display:none, so nothing reserves width for an element that is
-   not rendered — the reason this is a grid rather than a margin on `.app-main`.
-   This is the **only** definition of the rail's shape at desktop widths:
-   An older `responsive.css` override at ≥1280 was removed so that the
-   full-height flush spine below is inherited rather than re-styled per band. Add a
-   wide-band rail rule here and you have rebuilt the override that was deleted. */
 .app-shell {
   min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.app-shell-admin {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
 }
 
-.app-column {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
+.app-shell-member {
+  --shell-top: var(--topbar-height);
 }
 
-/* ------------------------------------------------------- nav rail (≥1024px) */
-
-/* Hidden by default and switched on by the band rules in responsive.css, which
-   is where every breakpoint in this app is auditable from. */
-.nav-rail {
-  display: none;
+.admin-sidebar {
   position: sticky;
   top: 0;
   align-self: start;
+  min-width: 0;
   height: 100vh;
-  padding: var(--identity-bar) var(--space-2) var(--space-4);
-  background: var(--n-0);
-  border-right: 1px solid var(--n-200);
-}
-
-.nav-rail-links {
+  height: 100dvh;
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.nav-rail-link {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: var(--tap-target);
-  padding: 0 var(--space-3);
-  border-left: 2px solid transparent;
-  border-radius: 0 var(--radius) var(--radius) 0;
-  color: var(--n-600);
-  text-decoration: none;
-  font-weight: var(--fw-semibold);
-  font-size: var(--fs-sm);
-  white-space: nowrap;
-  overflow: hidden;
-  transition: color var(--dur-fast) var(--ease);
-}
-
-.nav-rail-link:hover {
-  color: var(--n-900);
-}
-
-.nav-rail-link svg {
-  flex: none;
-}
-
-/* Active = weight + left bar + icon, never colour alone (Baseline §13.3). */
-.nav-rail-link-active {
-  color: var(--brand-700);
-  border-left-color: var(--brand-600);
-  font-weight: var(--fw-bold);
-}
-
-/* The rail's copy of the reporter's CTA keeps the brand gradient
-   but not the task tier's geometry: `margin-left: auto` pins an item to the end
-   of a horizontal row, and 2rem is under the tap-target minimum. */
-.nav-rail .nav-link-cta {
-  margin-left: 0;
-  height: auto;
-  border-radius: var(--radius);
-  color: var(--n-0);
-}
-
-.nav-rail .nav-link-cta:hover {
-  color: var(--n-0);
-}
-
-.nav-rail .nav-link-cta.nav-rail-link-active {
-  color: var(--n-0);
-}
-
-.app-header {
-  position: sticky;
-  top: 0;
-  z-index: 20;
+  gap: var(--space-5);
+  padding: var(--space-4) var(--space-3);
+  overflow-y: auto;
+  border-right: 1px solid var(--n-200);
   background: var(--n-0);
-  border-bottom: 1px solid var(--n-200);
 }
 
-.app-nav {
-  display: block;
-  max-width: var(--page-max);
-  margin: 0 auto;
-  padding: 0 var(--space-4);
-}
-
-/* tier 1 — identity */
-.identity-bar {
-  display: flex;
-  align-items: center;
+.sidebar-identity {
+  display: grid;
+  justify-items: start;
   gap: var(--space-3);
-  min-height: var(--identity-bar);
+  padding: var(--space-1) var(--space-2) var(--space-4);
+  border-bottom: 1px solid var(--n-200);
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  font-weight: var(--fw-bold);
-  font-size: var(--fs-h3);
-  letter-spacing: -0.01em;
   color: var(--n-900);
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-semibold);
   text-decoration: none;
   white-space: nowrap;
 }
@@ -256,11 +163,11 @@ code {
 .brand-mark {
   display: grid;
   place-items: center;
-  width: 1.625rem;
-  height: 1.625rem;
-  border-radius: var(--radius-sm);
-  background: linear-gradient(140deg, var(--brand-500), var(--brand-700));
-  color: var(--n-0);
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--radius);
+  background: var(--accent-500);
+  color: #141413;
   flex: none;
 }
 
@@ -269,116 +176,156 @@ code {
   height: 1rem;
 }
 
-/* The role is stated explicitly, not implied: "who am I here" is the question
-   that prevents most wrong-role confusion. */
 .role-pill {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.1rem 0.55rem;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--brand-200);
-  background: var(--brand-50);
-  color: var(--brand-700);
-  font-size: var(--fs-xs);
-  font-weight: var(--fw-semibold);
+  display: inline-block;
+  max-width: 100%;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--n-200);
+  border-radius: var(--radius-sm);
+  background: var(--n-50);
+  color: var(--n-600);
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  font-weight: var(--fw-medium);
   white-space: nowrap;
 }
 
-.nav-user {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  margin-left: auto;
+.shell-navigation {
+  min-width: 0;
 }
 
-.nav-identity {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  line-height: 1.2;
-}
-
-.nav-name {
-  font-weight: var(--fw-semibold);
-  font-size: var(--fs-sm);
-}
-
-.nav-role {
-  font-size: var(--fs-xs);
-  color: var(--n-500);
-}
-
-/* tier 2 — role tasks */
-.task-bar {
-  display: flex;
-  align-items: center;
-  min-height: var(--task-bar);
-  border-top: 1px solid var(--n-200);
-}
-
-.nav-links {
+.shell-navigation ul {
   display: flex;
   align-items: center;
   gap: var(--space-1);
   list-style: none;
   margin: 0;
   padding: 0;
-  width: 100%;
+  min-width: 0;
 }
 
-.nav-link {
-  display: inline-flex;
+.admin-sidebar .shell-navigation ul {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.shell-link {
+  display: flex;
   align-items: center;
-  height: var(--task-bar);
-  padding: 0 var(--space-3);
-  border-bottom: 2px solid transparent;
+  gap: var(--space-2);
+  min-height: var(--tap-target);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
   color: var(--n-600);
-  text-decoration: none;
-  font-weight: var(--fw-semibold);
   font-size: var(--fs-sm);
-  white-space: nowrap;
-  transition: color var(--dur-fast) var(--ease);
+  font-weight: var(--fw-medium);
+  text-decoration: none;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
 }
 
-.nav-link:hover {
+.shell-link:hover {
+  background: var(--n-50);
   color: var(--n-900);
 }
 
-/* Active state is a weight + underline change, not colour alone (§13.3). */
-.nav-link-active {
-  color: var(--brand-700);
-  border-bottom-color: var(--brand-600);
+.shell-link[aria-current="page"] {
+  border-color: var(--n-200);
+  background: var(--n-100);
+  color: var(--n-900);
+  font-weight: var(--fw-semibold);
 }
 
-/* The reporter's primary action is a call to action, not a peer link: the
-   page has one obvious next step and it should not look like navigation. */
-.nav-link-cta {
-  margin-left: auto;
-  height: 2rem;
-  padding: 0 var(--space-4);
-  border-bottom: 0;
-  border-radius: var(--radius);
-  background: linear-gradient(140deg, var(--brand-500), var(--brand-600));
-  color: var(--n-0);
-  box-shadow: var(--shadow-sm);
+.admin-sidebar .shell-link[aria-current="page"] {
+  border-inline-start: 2px solid var(--n-900);
+  padding-inline-start: calc(var(--space-3) - 1px);
 }
 
-.nav-link-cta:hover {
-  color: var(--n-0);
-  filter: brightness(0.94);
+.shell-account {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
 }
 
-.nav-link-cta.nav-link-active {
-  border-bottom: 0;
-  color: var(--n-0);
+.admin-sidebar .shell-account {
+  margin-top: auto;
+  padding: var(--space-3) var(--space-1) 0;
+  border-top: 1px solid var(--n-200);
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.shell-user {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-1);
+  min-width: 0;
+  color: var(--n-700);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  overflow-wrap: anywhere;
+}
+
+.admin-sidebar .shell-user {
+  padding-inline: var(--space-2);
+}
+
+.shell-account .shell-logout {
+  justify-content: flex-start;
+  padding-inline: var(--space-2);
+  white-space: nowrap;
+}
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid var(--n-200);
+  background: var(--n-0);
+}
+
+.topbar {
+  width: 100%;
+  max-width: var(--page-max);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: var(--topbar-height);
+  padding-inline: var(--space-5);
+}
+
+.topbar .shell-navigation ul {
+  justify-content: center;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-3);
+}
+
+.new-repair {
+  white-space: nowrap;
+}
+
+.new-repair-compact {
+  display: none;
 }
 
 .app-main {
-  flex: 1;
+  min-width: 0;
   width: 100%;
   max-width: var(--page-max);
-  margin: 0 auto;
-  padding: var(--space-5) var(--space-4) var(--space-7);
+  margin-inline: auto;
+  padding: var(--space-6) var(--space-5) var(--space-7);
+}
+
+.app-shell-admin .app-main {
+  max-width: 96rem;
 }
 
 .boot {
@@ -386,46 +333,6 @@ code {
   place-items: center;
   min-height: 60vh;
   color: var(--n-600);
-}
-
-/* ------------------------------------------------- mobile bottom tab bar */
-
-/* Rendered always, shown only below the compact breakpoint (responsive.css).
-   The fixed bottom bar needs the main column to reserve its height, so the
-   layout never hides content behind it. */
-.tab-bar {
-  display: none;
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 30;
-  background: var(--n-0);
-  border-top: 1px solid var(--n-200);
-  padding-bottom: env(safe-area-inset-bottom, 0);
-}
-
-.tab-link {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  min-height: var(--tab-bar);
-  color: var(--n-500);
-  text-decoration: none;
-  font-size: var(--fs-micro);
-  font-weight: var(--fw-semibold);
-}
-
-.tab-link svg {
-  width: 1.25rem;
-  height: 1.25rem;
-}
-
-.tab-link-active {
-  color: var(--brand-700);
 }
 
 /* --------------------------------------------------------------- page frame */
@@ -446,7 +353,7 @@ code {
 
 .page-head {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
   flex-wrap: wrap;
@@ -487,7 +394,7 @@ code {
 
 .detail-grid {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.45fr) minmax(20rem, 1fr);
   gap: var(--space-4);
   align-items: start;
 }
@@ -501,21 +408,34 @@ code {
 }
 
 .state-page {
-  /* Three free-floating lines in a 32rem band at 12vh read as a page that
-     failed to load, which is a poor way to answer "this does not exist". It is
-     now a surface with an edge, using the same card treatment the empty states
-     get. The old `12vh` was an undeclared magic number; this derives the same
-     ~48px×4 from the spacing scale. */
-  max-width: 44rem;
-  margin: calc(var(--space-7) * 4) auto 0;
-  background: var(--n-0);
+  max-width: 38rem;
+  margin: clamp(var(--space-6), 10vh, 7rem) auto 0;
+  padding: clamp(var(--space-5), 5vw, var(--space-7));
   border: 1px solid var(--n-200);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
-  padding: var(--space-6);
-  text-align: center;
+  background: var(--n-0);
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: var(--space-3);
-  align-items: center;
+}
+
+.state-icon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid var(--n-200);
+  border-radius: var(--radius);
+  color: var(--n-900);
+}
+
+.state-code {
+  color: var(--n-600);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.04em;
+}
+
+.state-page .button {
+  margin-top: var(--space-2);
 }

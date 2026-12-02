@@ -1,18 +1,18 @@
 /**
- * Login page (P0 Baseline §13.1, §13.2).
+ * Login page (P0 Baseline `13.1, `13.2).
  *
  * The identifier is the account email; a failed login produces one generic message that
  * never reveals which half was wrong, and an inactive account refuses identically.
  *
- * Form state is React Hook Form with a Zod schema, because §13.2 freezes that pairing for
+ * Form state is React Hook Form with a Zod schema, because `13.2 freezes that pairing for
  * every form in the app — the scaffold establishes it here so later pages follow a working
  * example rather than inventing their own. Login *behaviour* (which accounts exist, what a
  * session means) is issue #47's; this file's job is to show the pairing wired.
  *
- * §13.1 gives this page two more blocks besides the form: 演示账户说明 and 紧急渠道提示. The
+ * `13.1 gives this page two more blocks besides the form: 演示账户说明 and 紧急渠道提示. The
  * accounts are #45's real seed (`backend/app/seed.py`), and their passwords exist only in the
  * deployment's demo configuration, so the panel names the accounts and prints no credential —
- * 张越's ruling of 2026-10-08. The emergency notice carries Baseline §2.2's rule; §13.1 gives
+ * 张越's ruling of 2026-10-08. The emergency notice carries Baseline `2.2's rule; `13.1 gives
  * that notice to this page, and putting it above the form rather than in a footer is ours.
  *
  * Mock mode is a different account set on purpose: `src/mocks/fixtures.ts` serves the
@@ -96,39 +96,28 @@ export function LoginPage() {
         </span>
         <h1>CampusFix</h1>
         <p className="login-lede">
-          Campus facility repairs — submit a fault, follow its progress, and always see who acts
-          next.
+          Report campus facility faults, track repairs and see who acts next
         </p>
-        <ul className="login-points">
-          <li>
-            <Icon name="check" className="icon-sm" />
-            Reporters track every step of their ticket
-          </li>
-          <li>
-            <Icon name="check" className="icon-sm" />
-            Dispatchers review, prioritise and assign
-          </li>
-          <li>
-            <Icon name="check" className="icon-sm" />
-            Technicians submit the result from the site
-          </li>
-        </ul>
+        <ol className="login-points" aria-label="Repair workflow">
+          <li><strong>Reporters</strong><span>Track each step of their repair</span></li>
+          <li><strong>Dispatchers</strong><span>Review, prioritise and assign repairs</span></li>
+          <li><strong>Technicians</strong><span>Submit results from the site</span></li>
+        </ol>
       </div>
 
       <div className="login-side">
         <main className="login-card">
           <header className="login-head">
             <h2>Log in</h2>
-            <p className="login-sub">Use the email address of your account.</p>
           </header>
 
-          {/* Baseline §2.2: these events are not this system's to handle. */}
-          <div className="banner banner-notice-warning">
+          {/* Baseline `2.2: these events are not this system's to handle. */}
+          <div className="banner banner-notice-warning login-emergency">
             <div className="banner-body">
               <strong className="banner-title">Emergencies</strong>
               <span>
-                Safety incidents, medical events and police reports must use the university's
-                existing emergency channels. CampusFix does not handle them.
+                Use the university's emergency channels for safety incidents, medical events and
+                police reports.
               </span>
             </div>
           </div>
@@ -178,22 +167,29 @@ export function LoginPage() {
           </form>
 
           <aside className="demo-hint">
-            <h2>Demo accounts</h2>
-            <ul>
-              <li>
-                <code>admin@example.invalid</code> — {ROLE_LABELS.ADMIN}
-              </li>
-              <li>
-                <code>technician@example.invalid</code> — {ROLE_LABELS.TECHNICIAN}
-              </li>
-              <li>
-                <code>reporter@example.invalid</code> — {ROLE_LABELS.REPORTER}
-              </li>
-            </ul>
-            <p className="muted">
-              Created by the deployment's seed script. Its passwords are configured there and
-              are never printed on this page.
-            </p>
+            <details>
+              <summary>
+                <h2>Demo accounts</h2>
+                <Icon name="chevron-down" className="icon-sm" />
+              </summary>
+              <div className="demo-content">
+                <ul>
+                  <li>
+                    <code>admin@example.invalid</code> — {ROLE_LABELS.ADMIN}
+                  </li>
+                  <li>
+                    <code>technician@example.invalid</code> — {ROLE_LABELS.TECHNICIAN}
+                  </li>
+                  <li>
+                    <code>reporter@example.invalid</code> — {ROLE_LABELS.REPORTER}
+                  </li>
+                </ul>
+                <p className="muted">
+                  Created by the deployment's seed script. Its passwords are configured there and
+                  are never printed on this page.
+                </p>
+              </div>
+            </details>
           </aside>
         </main>
       </div>

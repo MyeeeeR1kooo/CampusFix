@@ -113,7 +113,7 @@
 }
 
 .badge-priority-high .badge-dot {
-  background: var(--ink);
+  background: var(--cream);
 }
 
 .badge-priority-medium,
@@ -248,7 +248,7 @@
 }
 
 .empty-icon {
-  color: var(--charcoal);
+  color: var(--ink);
 }
 
 .empty-icon .icon {
@@ -436,14 +436,14 @@ button.ghost-danger:hover:not(:disabled) {
 
 button.primary,
 .button.primary {
-  background: var(--brand-600);
+  background: var(--cream);
   border-color: var(--ink);
-  color: var(--n-0);
+  color: var(--ink);
 }
 
 button.primary:hover:not(:disabled),
 .button.primary:hover {
-  background: var(--brand-700);
+  background: var(--cream);
   border-color: var(--ink);
 }
 
@@ -666,7 +666,7 @@ input[type="radio"] {
 .quick-view:hover:not(:disabled) {
   background: var(--sage);
   border-color: var(--ink);
-  color: var(--n-900);
+  color: var(--cream);
 }
 
 /* The three views cover three of the eight statuses, so a finer choice in the
@@ -680,14 +680,14 @@ input[type="radio"] {
 }
 
 .quick-view-active {
-  background: var(--yellow);
-  color: var(--brand-700);
+  background: var(--primary);
+  color: var(--cream);
   box-shadow: var(--shadow);
 }
 
 .quick-view-active:hover:not(:disabled) {
-  background: var(--yellow);
-  color: var(--brand-700);
+  background: var(--primary);
+  color: var(--cream);
 }
 
 .quick-view-label {
@@ -709,7 +709,7 @@ input[type="radio"] {
 
 .quick-view-active .quick-view-count {
   background: var(--brand-100);
-  color: var(--brand-700);
+  color: var(--cream);
 }
 
 /* ----------------------------------------------------------- dispatch queues */
@@ -742,9 +742,9 @@ input[type="radio"] {
 }
 
 .queue-nav a[aria-current="page"] {
-  color: var(--n-0);
+  color: var(--ink);
   font-weight: var(--fw-semibold);
-  background: var(--charcoal);
+  background: var(--cream);
   box-shadow: var(--shadow);
 }
 
@@ -935,7 +935,7 @@ input[type="radio"] {
   height: 3rem;
   font-size: var(--fs-sm);
   font-weight: var(--fw-semibold);
-  color: var(--ink);
+  color: var(--cream);
   white-space: nowrap;
   border-bottom: 2px solid var(--ink);
 }
@@ -1197,6 +1197,7 @@ input[type="radio"] {
 .action-strip-current {
   border-inline-start-color: var(--ink);
   background: var(--accent-50);
+  color: var(--cream);
 }
 
 .action-strip-copy {
@@ -1280,7 +1281,7 @@ input[type="radio"] {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: var(--charcoal);
+  background: var(--ink);
   border: 2px solid var(--ink);
 }
 
@@ -1522,12 +1523,14 @@ input[type="radio"] {
   gap: var(--space-1);
   min-width: 0;
   padding: var(--space-5);
-  background: var(--yellow);
+  background: var(--primary);
+  color: var(--cream);
 }
 
 .metric + .metric {
   border-inline-start: 2px solid var(--ink);
   background: var(--sage);
+  color: var(--cream);
 }
 
 .metric h2 {
@@ -1608,13 +1611,13 @@ input[type="radio"] {
   height: 8px;
   overflow: hidden;
   border-radius: 2px;
-  background: var(--sage);
+  background: var(--chart-secondary);
 }
 
 .distribution-fill {
   display: block;
   height: 100%;
-  background: var(--charcoal);
+  background: var(--ink);
 }
 
 .distribution-count {
@@ -1718,7 +1721,7 @@ input[type="radio"] {
 }
 
 .trend-bar-closed {
-  background: var(--sage);
+  background: var(--chart-secondary);
 }
 
 .trend-date {
@@ -1866,7 +1869,7 @@ input[type="radio"] {
   min-height: 100dvh;
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  background: var(--charcoal);
+  background: var(--cream);
 }
 
 .login-panel {
@@ -1876,10 +1879,10 @@ input[type="radio"] {
   align-items: flex-start;
   gap: var(--space-5);
   padding: clamp(var(--space-5), 4vw, 5rem);
-  background-color: var(--yellow);
+  background-color: var(--primary);
   background-image: var(--dot-pattern);
   background-size: 32px 32px;
-  color: var(--ink);
+  color: var(--cream);
   border-right: 2px solid var(--ink);
 }
 
@@ -1897,7 +1900,7 @@ input[type="radio"] {
 
 .login-lede {
   max-width: 36ch;
-  color: var(--charcoal);
+  color: var(--cream);
   font-size: clamp(var(--fs-sm), 1.5vw, 1.125rem);
 }
 
@@ -1920,14 +1923,14 @@ input[type="radio"] {
   gap: var(--space-2);
   padding-top: var(--space-3);
   padding-right: var(--space-2);
-  border-top: 2px solid var(--ink);
-  color: var(--charcoal);
+  border-top: 2px solid var(--cream);
+  color: var(--cream);
   font-size: var(--fs-xs);
   overflow-wrap: anywhere;
 }
 
 .login-points strong {
-  color: var(--ink);
+  color: var(--cream);
   font-weight: var(--fw-semibold);
 }
 
@@ -1936,7 +1939,7 @@ input[type="radio"] {
   position: absolute;
   top: var(--space-3);
   right: 0;
-  color: var(--ink);
+  color: var(--cream);
   font-family: var(--font-mono);
 }
 
@@ -2063,7 +2066,7 @@ input[type="radio"] {
 
 .ticket-card-current {
   border-inline-start: 2px solid var(--ink);
-  background: var(--yellow);
+  background: var(--primary);
 }
 
 .ticket-card-terminal {
@@ -2176,11 +2179,12 @@ input[type="radio"] {
   background: var(--n-0);
   font-size: var(--fs-xs);
   font-weight: 700;
+  color: var(--ink);
 }
 
 .login-outline {
-  color: var(--yellow);
-  -webkit-text-stroke: 2px var(--ink);
+  color: var(--primary);
+  -webkit-text-stroke: 2px var(--cream);
 }
 
 .login-points li::before {
@@ -2191,8 +2195,8 @@ input[type="radio"] {
 }
 
 .login-brand .brand-mark {
-  background: var(--charcoal);
-  color: var(--yellow);
+  background: var(--cream);
+  color: var(--primary);
   box-shadow: var(--shadow);
 }
 
@@ -2215,4 +2219,21 @@ input[type="radio"] {
   .button:hover {
     transform: none;
   }
+}
+
+.metric:first-child .metric-value,
+.metric:first-child .metric-note,
+.action-strip-current .strip-key,
+.ticket-card-current .ticket-card-link,
+.ticket-card-current .ticket-card-title,
+.ticket-card-current .ticket-card-code,
+.ticket-card-current .ticket-card-meta,
+.ticket-card-current .ticket-card-next,
+.ticket-card-current .ticket-card-arrow {
+  color: var(--cream);
+}
+
+.metric + .metric .metric-value,
+.metric + .metric .metric-note {
+  color: var(--cream);
 }

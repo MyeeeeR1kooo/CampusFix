@@ -141,7 +141,7 @@ code {
   padding: var(--space-5) var(--space-3);
   overflow-y: auto;
   border-right: 2px solid var(--ink);
-  background: var(--charcoal);
+  background: var(--cream);
 }
 
 .sidebar-identity {
@@ -171,8 +171,8 @@ code {
   width: 2.5rem;
   height: 2.5rem;
   border-radius: var(--radius);
-  background: var(--yellow);
-  color: var(--ink);
+  background: var(--primary);
+  color: var(--cream);
   flex: none;
   border: 2px solid var(--ink);
 }
@@ -189,7 +189,7 @@ code {
   border: 2px solid var(--ink);
   border-radius: var(--radius-sm);
   background: var(--sage);
-  color: var(--ink);
+  color: var(--cream);
   font-family: var(--font-mono);
   font-size: var(--fs-micro);
   font-weight: var(--fw-medium);
@@ -237,8 +237,8 @@ code {
 
 .shell-link[aria-current="page"] {
   border-color: var(--ink);
-  background: var(--yellow);
-  color: var(--ink);
+  background: var(--primary);
+  color: var(--cream);
   font-weight: var(--fw-semibold);
   box-shadow: var(--shadow);
 }
@@ -289,7 +289,7 @@ code {
   top: 0;
   z-index: 20;
   border-bottom: 2px solid var(--ink);
-  background: var(--yellow);
+  background: var(--primary);
 }
 
 .topbar {
@@ -367,9 +367,10 @@ code {
   padding: var(--space-5);
   border: 2px solid var(--ink);
   border-radius: var(--radius-lg);
-  background-color: var(--yellow);
+  background-color: var(--primary);
   background-image: var(--dot-pattern);
   box-shadow: var(--shadow-lg);
+  color: var(--cream);
 }
 
 .page-sub {
@@ -456,25 +457,43 @@ code {
 
 .admin-sidebar .brand,
 .admin-sidebar .shell-user {
-  color: var(--n-0);
+  color: var(--ink);
 }
 
 .admin-sidebar .shell-link {
-  color: var(--sage);
+  color: var(--ink);
 }
 
 .admin-sidebar .shell-link:hover,
 .admin-sidebar .shell-link[aria-current="page"] {
-  background: var(--yellow);
-  color: var(--ink);
+  background: var(--primary);
+  color: var(--cream);
 }
 
 .admin-sidebar .shell-logout {
   background: var(--sage);
-  color: var(--ink);
+  color: var(--cream);
 }
 
 ::selection {
-  background: var(--yellow);
+  background: var(--primary);
+  color: var(--cream);
+}
+
+/* Light lettering on primary surfaces; cream controls keep the top bar readable. */
+.page-head .page-sub,
+.app-header .brand,
+.app-header .shell-user {
+  color: var(--cream);
+}
+
+.app-header .brand-mark,
+.topbar .shell-link,
+.topbar .shell-link[aria-current="page"] {
+  background: var(--cream);
   color: var(--ink);
+}
+
+:where(.page-head, .app-header, .login-panel, .ticket-card-current, .action-strip-current) :focus-visible {
+  outline-color: var(--cream);
 }

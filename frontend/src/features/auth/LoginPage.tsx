@@ -91,10 +91,12 @@ export function LoginPage() {
   return (
     <div className="login-page">
       <div className="login-panel">
-        <span className="brand-mark" aria-hidden="true">
-          <Icon name="wrench" />
-        </span>
-        <h1>CampusFix</h1>
+        <div className="login-brand">
+          <span className="brand-mark" aria-hidden="true"><Icon name="wrench" /></span>
+          <span>CampusFix</span>
+        </div>
+        <span className="login-kicker"><Icon name="building" className="icon-sm" /> CAMPUS REPAIRS, CONNECTED</span>
+        <h1>A better campus.<br /><span className="login-outline">One fix</span><br />at a time.</h1>
         <p className="login-lede">
           Report campus facility faults, track repairs and see who acts next
         </p>
@@ -109,6 +111,7 @@ export function LoginPage() {
         <main className="login-card">
           <header className="login-head">
             <h2>Log in</h2>
+            <p className="page-sub">Your campus. Your next step.</p>
           </header>
 
           {/* Baseline `2.2: these events are not this system's to handle. */}

@@ -48,7 +48,7 @@ function durationLabel(seconds: number): string {
 }
 
 function Trend({ data }: { data: Analytics["daily_trend"] }) {
-  const maximum = Math.max(1, ...data.flatMap((day) => [day.created_count, day.closed_count]));
+  const maximum = Math.max(10, ...data.flatMap((day) => [day.created_count, day.closed_count]));
   const ticks = maximum > 1 ? [0, Math.floor(maximum / 2), maximum] : [0, maximum];
   const tickInterval = Math.max(2, Math.ceil(data.length / 5));
 

@@ -23,25 +23,28 @@ body {
   color: var(--n-900);
   background: var(--n-50);
   -webkit-font-smoothing: antialiased;
+  font-weight: 500;
 }
 
 h1,
 h2,
 h3 {
+  font-family: var(--font-heading);
   line-height: var(--lh-tight);
   margin: 0;
+  font-weight: 800;
 }
 
 h1 {
   font-size: var(--fs-h1);
-  font-weight: var(--fw-semibold);
+  font-weight: 800;
   letter-spacing: -0.035em;
   overflow-wrap: anywhere;
 }
 
 h2 {
   font-size: var(--fs-h2);
-  font-weight: var(--fw-semibold);
+  font-weight: 800;
 }
 
 h3 {
@@ -134,11 +137,11 @@ code {
   height: 100dvh;
   display: flex;
   flex-direction: column;
-  gap: var(--space-5);
-  padding: var(--space-4) var(--space-3);
+  gap: var(--space-6);
+  padding: var(--space-5) var(--space-3);
   overflow-y: auto;
-  border-right: 1px solid var(--n-200);
-  background: var(--n-0);
+  border-right: 2px solid var(--ink);
+  background: var(--charcoal);
 }
 
 .sidebar-identity {
@@ -146,7 +149,7 @@ code {
   justify-items: start;
   gap: var(--space-3);
   padding: var(--space-1) var(--space-2) var(--space-4);
-  border-bottom: 1px solid var(--n-200);
+  border-bottom: 2px solid var(--sage);
 }
 
 .brand {
@@ -154,21 +157,24 @@ code {
   align-items: center;
   gap: var(--space-2);
   color: var(--n-900);
-  font-size: var(--fs-h3);
-  font-weight: var(--fw-semibold);
+  font-size: 1.5rem;
+  font-weight: 800;
   text-decoration: none;
   white-space: nowrap;
+  font-family: var(--font-heading);
+  letter-spacing: -0.04em;
 }
 
 .brand-mark {
   display: grid;
   place-items: center;
-  width: 2rem;
-  height: 2rem;
+  width: 2.5rem;
+  height: 2.5rem;
   border-radius: var(--radius);
-  background: var(--accent-500);
-  color: #141413;
+  background: var(--yellow);
+  color: var(--ink);
   flex: none;
+  border: 2px solid var(--ink);
 }
 
 .brand-mark svg {
@@ -180,10 +186,10 @@ code {
   display: inline-block;
   max-width: 100%;
   padding: var(--space-1) var(--space-2);
-  border: 1px solid var(--n-200);
+  border: 2px solid var(--ink);
   border-radius: var(--radius-sm);
-  background: var(--n-50);
-  color: var(--n-600);
+  background: var(--sage);
+  color: var(--ink);
   font-family: var(--font-mono);
   font-size: var(--fs-micro);
   font-weight: var(--fw-medium);
@@ -215,11 +221,11 @@ code {
   gap: var(--space-2);
   min-height: var(--tap-target);
   padding: var(--space-2) var(--space-3);
-  border: 1px solid transparent;
+  border: 2px solid var(--ink);
   border-radius: var(--radius);
   color: var(--n-600);
   font-size: var(--fs-sm);
-  font-weight: var(--fw-medium);
+  font-weight: 700;
   text-decoration: none;
   transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
 }
@@ -230,15 +236,16 @@ code {
 }
 
 .shell-link[aria-current="page"] {
-  border-color: var(--n-200);
-  background: var(--n-100);
-  color: var(--n-900);
+  border-color: var(--ink);
+  background: var(--yellow);
+  color: var(--ink);
   font-weight: var(--fw-semibold);
+  box-shadow: var(--shadow);
 }
 
 .admin-sidebar .shell-link[aria-current="page"] {
-  border-inline-start: 2px solid var(--n-900);
-  padding-inline-start: calc(var(--space-3) - 1px);
+  border-inline-start: 2px solid var(--ink);
+  padding-inline-start: var(--space-3);
 }
 
 .shell-account {
@@ -251,7 +258,7 @@ code {
 .admin-sidebar .shell-account {
   margin-top: auto;
   padding: var(--space-3) var(--space-1) 0;
-  border-top: 1px solid var(--n-200);
+  border-top: 2px solid var(--sage);
   flex-direction: column;
   align-items: stretch;
 }
@@ -281,8 +288,8 @@ code {
   position: sticky;
   top: 0;
   z-index: 20;
-  border-bottom: 1px solid var(--n-200);
-  background: var(--n-0);
+  border-bottom: 2px solid var(--ink);
+  background: var(--yellow);
 }
 
 .topbar {
@@ -340,7 +347,7 @@ code {
 .page {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--space-5);
 }
 
 .page-narrow {
@@ -357,10 +364,16 @@ code {
   justify-content: space-between;
   gap: var(--space-4);
   flex-wrap: wrap;
+  padding: var(--space-5);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-lg);
+  background-color: var(--yellow);
+  background-image: var(--dot-pattern);
+  box-shadow: var(--shadow-lg);
 }
 
 .page-sub {
-  color: var(--n-600);
+  color: var(--n-700);
   font-size: var(--fs-sm);
   margin-top: var(--space-1);
 }
@@ -411,13 +424,14 @@ code {
   max-width: 38rem;
   margin: clamp(var(--space-6), 10vh, 7rem) auto 0;
   padding: clamp(var(--space-5), 5vw, var(--space-7));
-  border: 1px solid var(--n-200);
+  border: 2px solid var(--ink);
   border-radius: var(--radius-lg);
   background: var(--n-0);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: var(--space-3);
+  box-shadow: var(--shadow-lg);
 }
 
 .state-icon {
@@ -425,7 +439,7 @@ code {
   place-items: center;
   width: 3rem;
   height: 3rem;
-  border: 1px solid var(--n-200);
+  border: 2px solid var(--ink);
   border-radius: var(--radius);
   color: var(--n-900);
 }
@@ -438,4 +452,29 @@ code {
 
 .state-page .button {
   margin-top: var(--space-2);
+}
+
+.admin-sidebar .brand,
+.admin-sidebar .shell-user {
+  color: var(--n-0);
+}
+
+.admin-sidebar .shell-link {
+  color: var(--sage);
+}
+
+.admin-sidebar .shell-link:hover,
+.admin-sidebar .shell-link[aria-current="page"] {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.admin-sidebar .shell-logout {
+  background: var(--sage);
+  color: var(--ink);
+}
+
+::selection {
+  background: var(--yellow);
+  color: var(--ink);
 }

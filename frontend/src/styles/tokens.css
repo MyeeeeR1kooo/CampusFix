@@ -1,3 +1,36 @@
+/* Official Fontshare CDN; local Inter remains the offline fallback. */
+@font-face {
+  font-family: "Cabinet Grotesk";
+  src: url("https://cdn.fontshare.com/wf/ZX6AQLSFYVDPN2URWO2MQFGTYYOHIS64/TPYPKOYWFQVNJHLLRXD4KFYX4LUOUW4Z/6QH2ALVTTK7IRVO5MYOQQ3OZNXW5SSS3.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Satoshi";
+  src: url("https://cdn.fontshare.com/wf/P2LQKHE6KA6ZP4AAGN72KDWMHH6ZH3TA/ZC32TK2P7FPS5GFTL46EU6KQJA24ZYDB/7AHDUZ4A7LFLVFUIFSARGIWCRQJHISQP.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Satoshi";
+  src: url("https://cdn.fontshare.com/wf/LAFFD4SDUCDVQEXFPDC7C53EQ4ZELWQI/PXCT3G6LO6ICM5I3NTYENYPWJAECAWDD/GHM6WVH6MILNYOOCXHXB5GTSGNTMGXZR.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Satoshi";
+  src: url("https://cdn.fontshare.com/wf/TTX2Z3BF3P6Y5BQT3IV2VNOK6FL22KUT/7QYRJOI3JIMYHGY6CH7SOIFRQLZOLNJ6/KFIAZD4RUMEZIYV6FQ3T3GP5PDBDB6JY.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 @font-face {
   font-family: "Inter";
   src: url("../assets/fonts/inter-latin.woff2") format("woff2");
@@ -16,8 +49,8 @@
 
 :root {
   --n-0: #ffffff;
-  --n-25: #fafaf8;
-  --n-50: #f5f5f2;
+  --n-25: #ffffff;
+  --n-50: #f4f4f5;
   --n-100: #eeeee9;
   --n-200: #e4e4de;
   --n-300: #d0d0c7;
@@ -26,18 +59,18 @@
   --n-600: #505049;
   --n-700: #3c3c37;
   --n-800: #27272a;
-  --n-900: #18181b;
+  --n-900: var(--charcoal);
 
-  --brand-50: var(--n-50);
-  --brand-100: var(--n-100);
-  --brand-200: var(--n-200);
-  --brand-500: var(--n-700);
-  --brand-600: var(--n-900);
-  --brand-700: var(--n-800);
-  --accent-50: #fff4eb;
-  --accent-200: #f3c7ac;
-  --accent-500: #e85d04;
-  --accent-700: #933700;
+  --brand-50: var(--yellow);
+  --brand-100: var(--yellow);
+  --brand-200: var(--sage);
+  --brand-500: var(--charcoal);
+  --brand-600: var(--charcoal);
+  --brand-700: var(--ink);
+  --accent-50: var(--yellow);
+  --accent-200: var(--ink);
+  --accent-500: var(--yellow);
+  --accent-700: var(--charcoal);
 
   --info: #46545b;
   --info-bg: #f0f3f3;
@@ -68,11 +101,11 @@
   --field-invalid-bg: #fffcfb;
   --overlay: rgb(24 24 27 / 45%);
 
-  --font-sans: "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-sans: "Satoshi", "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
   --font-mono: "JetBrains Mono", Consolas, ui-monospace, monospace;
   --fs-display: 4rem;
-  --fs-h1: 2.125rem;
-  --fs-h2: 1.125rem;
+  --fs-h1: 2.75rem;
+  --fs-h2: 1.5rem;
   --fs-h3: 1rem;
   --fs-body: 0.9375rem;
   --fs-control: 0.875rem;
@@ -83,12 +116,12 @@
   --lh-body: 1.55;
   --fw-regular: 400;
   --fw-medium: 500;
-  --fw-semibold: 600;
+  --fw-semibold: 700;
   --fw-bold: 700;
 
   --radius-sm: 4px;
-  --radius: 6px;
-  --radius-lg: 8px;
+  --radius: 8px;
+  --radius-lg: 12px;
   --radius-xl: var(--radius-lg);
   --radius-pill: var(--radius-sm);
   --space-1: 0.25rem;
@@ -105,9 +138,17 @@
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   --page-max: 72rem;
-  --sidebar-width: 13rem;
-  --topbar-height: 3.75rem;
+  --sidebar-width: 15rem;
+  --topbar-height: 5rem;
   --shell-top: 0px;
   --tap-target: 2.75rem;
   --tap-target-lg: 3rem;
+  --yellow: #ffe17c;
+  --charcoal: #171e19;
+  --sage: #b7c6c2;
+  --ink: #000000;
+  --font-heading: "Cabinet Grotesk", "Inter", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --shadow: 4px 4px 0 0 var(--ink);
+  --shadow-lg: 8px 8px 0 0 var(--ink);
+  --dot-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ccircle cx='2' cy='2' r='1' fill='%23000000' fill-opacity='.1'/%3E%3C/svg%3E");
 }

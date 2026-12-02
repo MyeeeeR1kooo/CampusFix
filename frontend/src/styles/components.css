@@ -24,19 +24,20 @@
 
 .card {
   background: var(--n-0);
-  border: 1px solid var(--n-200);
+  border: 2px solid var(--ink);
   border-radius: var(--radius-lg);
-  padding: var(--space-4);
+  padding: var(--space-5);
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
+  box-shadow: var(--shadow);
 }
 
 .card > h2 {
-  font-size: var(--fs-body);
+  font-size: var(--fs-h2);
   font-weight: var(--fw-semibold);
   padding-bottom: var(--space-2);
-  border-bottom: 1px solid var(--n-200);
+  border-bottom: 2px solid var(--ink);
 }
 
 /* ------------------------------------------------------------ status badges */
@@ -47,7 +48,7 @@
   gap: 0.375rem;
   padding: 0.125rem var(--space-2);
   border-radius: var(--radius-sm);
-  border: 1px solid var(--muted-line);
+  border: 2px solid var(--muted-line);
   background: var(--muted-bg);
   color: var(--muted);
   font-size: var(--fs-xs);
@@ -112,7 +113,7 @@
 }
 
 .badge-priority-high .badge-dot {
-  background: var(--accent-500);
+  background: var(--ink);
 }
 
 .badge-priority-medium,
@@ -137,7 +138,7 @@
   gap: var(--space-3);
   padding: var(--space-3) var(--space-4);
   border-radius: var(--radius);
-  border: 1px solid var(--n-200);
+  border: 2px solid var(--ink);
   background: var(--n-0);
 }
 
@@ -171,7 +172,7 @@
    would overlap and steal that button's clicks. Growing the box moves the
    neighbour instead of covering it — flex handles it. */
 .banner-dismiss {
-  border: 0;
+  border: 2px solid currentColor;
   background: transparent;
   min-height: 1.75rem;
   min-width: 1.75rem;
@@ -237,7 +238,7 @@
 
 .empty-state {
   background: var(--n-0);
-  border: 1px solid var(--n-200);
+  border: 2px solid var(--ink);
   border-radius: var(--radius-lg);
   padding: var(--space-5);
   display: flex;
@@ -247,7 +248,7 @@
 }
 
 .empty-icon {
-  color: var(--n-300);
+  color: var(--charcoal);
 }
 
 .empty-icon .icon {
@@ -288,7 +289,7 @@
   gap: var(--space-3);
   padding: var(--space-3) var(--space-4);
   background: var(--n-0);
-  border: 1px solid var(--n-200);
+  border: 2px solid var(--ink);
   border-radius: var(--radius-lg);
 }
 
@@ -296,8 +297,7 @@
   display: block;
   height: 0.85rem;
   border-radius: var(--radius-sm);
-  background: linear-gradient(90deg, var(--skeleton-a) 25%, var(--skeleton-b) 37%, var(--skeleton-a) 63%);
-  background-size: 400% 100%;
+  background: var(--skeleton-a);
   animation: skeleton-shimmer 1.4s ease infinite;
 }
 
@@ -331,16 +331,16 @@
   gap: var(--space-2);
   padding: var(--space-4);
   background: var(--n-0);
-  border: 1px solid var(--n-200);
+  border: 2px solid var(--ink);
   border-radius: var(--radius-lg);
 }
 
 @keyframes skeleton-shimmer {
   0% {
-    background-position: 100% 50%;
+    opacity: 1;
   }
   100% {
-    background-position: 0 50%;
+    opacity: 0.45;
   }
 }
 
@@ -391,39 +391,42 @@ button,
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  min-height: 2.5rem;
+  min-height: 2.75rem;
   padding: var(--space-2) var(--space-4);
   border-radius: var(--radius);
-  border: 1px solid var(--n-300);
+  border: 2px solid var(--ink);
   background: var(--n-0);
   color: var(--n-800);
   text-decoration: none;
   cursor: pointer;
-  transition: background-color var(--dur-fast) var(--ease),
-    border-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+  transition: background-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+  box-shadow: var(--shadow);
 }
 
 button:hover:not(:disabled),
 .button:hover {
   background: var(--n-50);
-  border-color: var(--n-400);
+  border-color: var(--ink);
+  transform: translate(4px, 4px);
+  box-shadow: none;
 }
 
 button:active:not(:disabled) {
-  transform: translateY(1px);
+  transform: translate(4px, 4px);
+  box-shadow: none;
 }
 
 button.ghost,
 .button.ghost {
-  background: transparent;
-  border-color: transparent;
+  background: var(--n-0);
+  border-color: var(--ink);
   color: var(--n-700);
 }
 
 button.ghost:hover:not(:disabled),
 .button.ghost:hover {
   background: var(--n-100);
-  border-color: transparent;
+  border-color: var(--ink);
 }
 
 button.ghost-danger:hover:not(:disabled) {
@@ -434,21 +437,21 @@ button.ghost-danger:hover:not(:disabled) {
 button.primary,
 .button.primary {
   background: var(--brand-600);
-  border-color: var(--brand-600);
+  border-color: var(--ink);
   color: var(--n-0);
 }
 
 button.primary:hover:not(:disabled),
 .button.primary:hover {
   background: var(--brand-700);
-  border-color: var(--brand-700);
+  border-color: var(--ink);
 }
 
 /* Destructive actions are filled, not outlined: a reversible-looking control
    on an irreversible action is the wrong affordance. */
 button.danger {
   background: var(--red);
-  border-color: transparent;
+  border-color: var(--ink);
   color: var(--n-0);
 }
 
@@ -544,7 +547,7 @@ textarea {
   font-size: var(--fs-control);
   width: 100%;
   padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--n-300);
+  border: 2px solid var(--ink);
   border-radius: var(--radius);
   background: var(--n-0);
   color: var(--n-900);
@@ -585,7 +588,7 @@ input[type="radio"] {
 }
 
 .field-group {
-  border: 1px solid var(--n-200);
+  border: 2px solid var(--ink);
   border-radius: var(--radius);
   padding: var(--space-3);
   display: flex;
@@ -636,13 +639,13 @@ input[type="radio"] {
 
 /* -------------------------------------------------------------------- tabs */
 
-/* Quick views are tabs, not pill buttons: they are alternate views of one
-   list, and the count is part of the label. */
+/* Alternate views of one list; the count remains part of each label. */
 .quick-views {
   display: flex;
-  gap: var(--space-1);
+  gap: var(--space-2);
   flex-wrap: wrap;
-  border-bottom: 1px solid var(--n-200);
+  border-bottom: none;
+  padding-bottom: var(--space-1);
 }
 
 .quick-view {
@@ -651,10 +654,9 @@ input[type="radio"] {
   gap: var(--space-2);
   min-height: 2.5rem;
   padding: 0 var(--space-3);
-  border: 0;
-  border-bottom: 2px solid transparent;
-  border-radius: 0;
-  background: transparent;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--n-0);
   box-shadow: none;
   color: var(--n-500);
   font-weight: var(--fw-semibold);
@@ -662,9 +664,8 @@ input[type="radio"] {
 }
 
 .quick-view:hover:not(:disabled) {
-  background: transparent;
-  border-color: transparent;
-  border-bottom-color: var(--n-300);
+  background: var(--sage);
+  border-color: var(--ink);
   color: var(--n-900);
 }
 
@@ -679,14 +680,13 @@ input[type="radio"] {
 }
 
 .quick-view-active {
-  background: transparent;
-  border-bottom-color: var(--brand-600);
+  background: var(--yellow);
   color: var(--brand-700);
+  box-shadow: var(--shadow);
 }
 
 .quick-view-active:hover:not(:disabled) {
-  background: transparent;
-  border-bottom-color: var(--brand-600);
+  background: var(--yellow);
   color: var(--brand-700);
 }
 
@@ -718,7 +718,8 @@ input[type="radio"] {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
-  border-bottom: 1px solid var(--n-200);
+  border-bottom: none;
+  padding-block: var(--space-1);
 }
 
 .queue-nav a {
@@ -726,12 +727,14 @@ input[type="radio"] {
   align-items: center;
   min-height: var(--tap-target);
   margin-bottom: -1px;
-  padding-inline: var(--space-2);
-  border-bottom: 2px solid transparent;
+  padding-inline: var(--space-4);
   color: var(--n-600);
   font-size: var(--fs-control);
-  font-weight: var(--fw-medium);
+  font-weight: 700;
   text-decoration: none;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--n-0);
 }
 
 .queue-nav a:hover {
@@ -739,9 +742,10 @@ input[type="radio"] {
 }
 
 .queue-nav a[aria-current="page"] {
-  border-bottom-color: var(--brand-600);
-  color: var(--brand-700);
+  color: var(--n-0);
   font-weight: var(--fw-semibold);
+  background: var(--charcoal);
+  box-shadow: var(--shadow);
 }
 
 /* -------------------------------------------------------------- filter bar */
@@ -751,6 +755,10 @@ input[type="radio"] {
   align-items: flex-end;
   gap: var(--space-3);
   flex-wrap: wrap;
+  padding: var(--space-4);
+  background: var(--n-0);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-lg);
 }
 
 .filter-bar .field {
@@ -768,7 +776,7 @@ input[type="radio"] {
 
 .filter-clear {
   background: transparent;
-  border-color: transparent;
+  border-color: var(--ink);
   color: var(--n-600);
 }
 
@@ -801,9 +809,9 @@ input[type="radio"] {
 .status-segments {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-1);
-  padding: var(--space-1);
-  border: 1px solid var(--n-200);
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border: 2px solid var(--ink);
   border-radius: var(--radius-lg);
   background: var(--n-0);
 }
@@ -812,7 +820,7 @@ input[type="radio"] {
 .status-extra-options button {
   min-height: 2rem;
   padding: var(--space-1) var(--space-3);
-  border-color: transparent;
+  border-color: var(--ink);
   background: transparent;
   color: var(--n-600);
   white-space: nowrap;
@@ -821,7 +829,7 @@ input[type="radio"] {
 .status-segments button:hover:not(:disabled),
 .status-extra-options button:hover:not(:disabled) {
   background: var(--n-100);
-  border-color: transparent;
+  border-color: var(--ink);
   color: var(--n-900);
 }
 
@@ -846,7 +854,7 @@ input[type="radio"] {
 .status-extra summary {
   min-height: 2.625rem;
   padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--n-200);
+  border: 2px solid var(--ink);
   border-radius: var(--radius);
   background: var(--n-0);
   color: var(--n-600);
@@ -869,7 +877,7 @@ input[type="radio"] {
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
-  border: 1px solid var(--n-200);
+  border: 2px solid var(--ink);
   border-radius: var(--radius);
   background: var(--n-0);
 }
@@ -895,10 +903,11 @@ input[type="radio"] {
 /* ------------------------------------------------------------------ tables */
 
 .table-wrap {
-  border: 1px solid var(--n-200);
+  border: 2px solid var(--ink);
   border-radius: var(--radius-lg);
   background: var(--n-0);
   overflow: hidden;
+  box-shadow: var(--shadow);
 }
 
 .data-table {
@@ -922,12 +931,13 @@ input[type="radio"] {
 }
 
 .data-table th {
-  background: var(--n-25);
-  height: 2.5rem;
+  background: var(--sage);
+  height: 3rem;
   font-size: var(--fs-sm);
   font-weight: var(--fw-semibold);
-  color: var(--n-600);
+  color: var(--ink);
   white-space: nowrap;
+  border-bottom: 2px solid var(--ink);
 }
 
 .data-table tbody tr:last-child td {
@@ -936,7 +946,7 @@ input[type="radio"] {
 
 .data-table tbody tr:hover td,
 .data-table tbody tr:focus-within td {
-  background: var(--n-25);
+  background: var(--n-50);
 }
 
 .data-table td[colspan] {
@@ -999,7 +1009,7 @@ input[type="radio"] {
 
 .modal {
   background: var(--n-0);
-  border: 1px solid var(--n-200);
+  border: 2px solid var(--ink);
   border-radius: var(--radius-xl);
   width: 100%;
   max-width: 30rem;
@@ -1011,10 +1021,11 @@ input[type="radio"] {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
+  box-shadow: var(--shadow-lg);
 }
 
 .modal-danger {
-  border-top: 3px solid var(--red);
+  border-top: 2px solid var(--red);
 }
 
 .modal-head {
@@ -1030,15 +1041,16 @@ input[type="radio"] {
 
 .modal-close {
   position: relative;
-  border: 0;
+  border: 2px solid var(--ink);
   background: transparent;
   box-shadow: none;
   font-size: 1.25rem;
   line-height: 1;
-  min-height: 0;
+  min-height: 1.75rem;
   padding: 0 var(--space-1);
   cursor: pointer;
   color: var(--n-500);
+  min-width: 1.75rem;
 }
 
 /* The × glyph is ~20px on screen, which is under WCAG 2.2 SC 2.5.8's 24×24
@@ -1086,12 +1098,13 @@ input[type="radio"] {
 .ticket-metadata {
   display: flex;
   flex-wrap: wrap;
-  gap: 1px;
+  gap: 2px;
   margin: 0;
   overflow: hidden;
-  border: 1px solid var(--n-200);
+  border: 2px solid var(--ink);
   border-radius: var(--radius-lg);
-  background: var(--n-200);
+  background: var(--ink);
+  box-shadow: var(--shadow);
 }
 
 .ticket-metadata > div {
@@ -1135,7 +1148,7 @@ input[type="radio"] {
   display: inline-block;
   max-width: 100%;
   padding: 1px var(--space-1);
-  border: 1px solid var(--n-200);
+  border: 2px solid var(--ink);
   border-radius: var(--radius-sm);
   background: var(--n-50);
   color: var(--n-900);
@@ -1174,14 +1187,15 @@ input[type="radio"] {
   justify-content: space-between;
   gap: var(--space-3) var(--space-5);
   padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--n-200);
-  border-inline-start: 3px solid var(--n-300);
+  border: 2px solid var(--ink);
+  border-inline-start: 2px solid var(--ink);
   border-radius: var(--radius-lg);
   background: var(--n-0);
+  box-shadow: var(--shadow);
 }
 
 .action-strip-current {
-  border-inline-start-color: var(--accent-500);
+  border-inline-start-color: var(--ink);
   background: var(--accent-50);
 }
 
@@ -1215,6 +1229,7 @@ input[type="radio"] {
 .assignment-history .table-wrap {
   border: 0;
   border-radius: 0;
+  box-shadow: none;
 }
 
 .assignment-history .data-table th,
@@ -1260,12 +1275,13 @@ input[type="radio"] {
 
 .timeline-marker {
   position: absolute;
-  left: -3.5px;
+  left: -5.5px;
   top: 0.375rem;
-  width: 6px;
-  height: 6px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
-  background: var(--n-500);
+  background: var(--charcoal);
+  border: 2px solid var(--ink);
 }
 
 .timeline-comment .timeline-marker {
@@ -1359,7 +1375,7 @@ input[type="radio"] {
 
 .timeline-comment > .timeline-content {
   padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--n-200);
+  border: 2px solid var(--ink);
   border-radius: var(--radius);
   background: var(--n-0);
 }
@@ -1448,7 +1464,7 @@ input[type="radio"] {
   height: 7rem;
   object-fit: cover;
   border-radius: var(--radius);
-  border: 1px solid var(--n-200);
+  border: 2px solid var(--ink);
   background: var(--n-100);
 }
 
@@ -1494,24 +1510,29 @@ input[type="radio"] {
 .metric-strip {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  border: 1px solid var(--n-200);
+  border: 2px solid var(--ink);
   border-radius: var(--radius-lg);
   background: var(--n-0);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
 }
 
 .metric {
   display: grid;
   gap: var(--space-1);
   min-width: 0;
-  padding: var(--space-4) var(--space-5);
+  padding: var(--space-5);
+  background: var(--yellow);
 }
 
 .metric + .metric {
-  border-inline-start: 1px solid var(--n-200);
+  border-inline-start: 2px solid var(--ink);
+  background: var(--sage);
 }
 
 .metric h2 {
-  font-size: var(--fs-sm);
+  font-size: var(--fs-body);
+  font-family: var(--font-sans);
 }
 
 .metric-value,
@@ -1522,10 +1543,11 @@ input[type="radio"] {
 
 .metric-value {
   color: var(--n-900);
-  font-size: 2.25rem;
-  font-weight: var(--fw-medium);
+  font-size: 3.5rem;
+  font-weight: 800;
   line-height: 1.2;
   letter-spacing: -0.045em;
+  font-family: var(--font-heading);
 }
 
 .metric-note {
@@ -1537,7 +1559,7 @@ input[type="radio"] {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: stretch;
-  gap: var(--space-3);
+  gap: var(--space-5);
 }
 
 .distribution-card {
@@ -1546,7 +1568,7 @@ input[type="radio"] {
 
 .distribution {
   display: grid;
-  gap: var(--space-1);
+  gap: var(--space-2);
   list-style: none;
   margin: 0;
   padding: 0;
@@ -1583,16 +1605,16 @@ input[type="radio"] {
 }
 
 .distribution-bar {
-  height: 4px;
+  height: 8px;
   overflow: hidden;
   border-radius: 2px;
-  background: var(--n-100);
+  background: var(--sage);
 }
 
 .distribution-fill {
   display: block;
   height: 100%;
-  background: var(--n-700);
+  background: var(--charcoal);
 }
 
 .distribution-count {
@@ -1696,7 +1718,7 @@ input[type="radio"] {
 }
 
 .trend-bar-closed {
-  background: var(--green);
+  background: var(--sage);
 }
 
 .trend-date {
@@ -1726,13 +1748,14 @@ input[type="radio"] {
   gap: var(--space-1);
   width: 9rem;
   padding: var(--space-2);
-  border: 1px solid var(--n-300);
+  border: 2px solid var(--ink);
   border-radius: var(--radius);
   background: var(--n-0);
   color: var(--n-800);
   font-size: var(--fs-xs);
   display: none;
   pointer-events: none;
+  box-shadow: var(--shadow);
 }
 
 .trend-tooltip > span {
@@ -1770,12 +1793,13 @@ input[type="radio"] {
   gap: var(--space-3);
   padding: var(--space-3) var(--space-4);
   border-radius: var(--radius);
-  border: 1px solid var(--n-200);
-  border-left: 3px solid var(--brand-600);
+  border: 2px solid var(--ink);
+  border-left: 2px solid var(--ink);
   background: var(--n-0);
   color: var(--n-800);
   font-size: var(--fs-control);
   animation: toast-in var(--dur) var(--ease);
+  box-shadow: var(--shadow);
 }
 
 @keyframes toast-in {
@@ -1800,11 +1824,7 @@ input[type="radio"] {
 
 .toast-info {
   border-color: var(--n-200);
-  /* Was --accent-500, which the token sheet reserves for "this is the current
-     step / your turn". An informational toast carries no turn meaning, so
-     painting it with the accent spent the one colour the system keeps unspent.
-     --info is the tone assigned to general notice here, the same ink the info
-     banner and the SUBMITTED badge already use. */
+  /* Notices retain the same semantic tone as informational banners. */
   border-left-color: var(--info);
   background: var(--n-0);
   color: var(--n-800);
@@ -1823,7 +1843,7 @@ input[type="radio"] {
    28px clears WCAG 2.2 SC 2.5.8's 24px target floor, and the toast is already
    taller than this because of its message text. */
 .toast-close {
-  border: 0;
+  border: 2px solid currentColor;
   background: transparent;
   box-shadow: none;
   min-height: 1.75rem;
@@ -1845,7 +1865,8 @@ input[type="radio"] {
   min-height: 100vh;
   min-height: 100dvh;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  background: var(--charcoal);
 }
 
 .login-panel {
@@ -1853,14 +1874,13 @@ input[type="radio"] {
   flex-direction: column;
   justify-content: center;
   align-items: flex-start;
-  gap: var(--space-4);
-  padding: clamp(var(--space-6), 6vw, 6rem);
-  background-color: #141413;
-  background-image:
-    linear-gradient(rgb(255 255 255 / 5%) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(255 255 255 / 5%) 1px, transparent 1px);
-  background-size: 24px 24px;
-  color: var(--n-50);
+  gap: var(--space-5);
+  padding: clamp(var(--space-5), 4vw, 5rem);
+  background-color: var(--yellow);
+  background-image: var(--dot-pattern);
+  background-size: 32px 32px;
+  color: var(--ink);
+  border-right: 2px solid var(--ink);
 }
 
 .login-panel .brand-mark {
@@ -1874,13 +1894,15 @@ input[type="radio"] {
 }
 
 .login-panel h1 {
-  font-size: clamp(var(--fs-h1), 6vw, var(--fs-display));
+  font-size: clamp(3.5rem, 5.5vw, 6rem);
   letter-spacing: -0.055em;
+  line-height: 0.98;
+  max-width: 10ch;
 }
 
 .login-lede {
-  max-width: 34ch;
-  color: #c9c9c0;
+  max-width: 36ch;
+  color: var(--charcoal);
   font-size: clamp(var(--fs-sm), 1.5vw, 1.125rem);
 }
 
@@ -1893,23 +1915,24 @@ input[type="radio"] {
   list-style: none;
   margin: var(--space-5) 0 0;
   padding: 0;
+  counter-reset: repair-step;
 }
 
 .login-points li {
   position: relative;
   display: grid;
   align-content: start;
-  gap: var(--space-1);
+  gap: var(--space-2);
   padding-top: var(--space-3);
   padding-right: var(--space-2);
-  border-top: 1px solid #51514a;
-  color: #c9c9c0;
+  border-top: 2px solid var(--ink);
+  color: var(--charcoal);
   font-size: var(--fs-xs);
   overflow-wrap: anywhere;
 }
 
 .login-points strong {
-  color: var(--n-50);
+  color: var(--ink);
   font-weight: var(--fw-semibold);
 }
 
@@ -1918,7 +1941,7 @@ input[type="radio"] {
   position: absolute;
   top: var(--space-3);
   right: 0;
-  color: #8a8a81;
+  color: var(--ink);
   font-family: var(--font-mono);
 }
 
@@ -1933,18 +1956,23 @@ input[type="radio"] {
   display: grid;
   gap: var(--space-4);
   width: 100%;
-  max-width: 27rem;
+  max-width: 30rem;
+  background: var(--n-0);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-lg);
+  padding: clamp(var(--space-4), 3vw, var(--space-6));
+  box-shadow: var(--shadow-lg);
 }
 
 .login-head h2 {
-  font-size: var(--fs-h1);
+  font-size: 2.75rem;
   letter-spacing: -0.03em;
 }
 
 .login-card .login-emergency {
   padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--red-line);
-  border-inline-start: 3px solid var(--red);
+  border: 2px solid var(--red-line);
+  border-inline-start: 2px solid var(--red);
   background: var(--red-bg);
   color: var(--banner-error-ink);
   font-size: var(--fs-sm);
@@ -1963,7 +1991,7 @@ input[type="radio"] {
 }
 
 .demo-hint {
-  border: 1px solid var(--n-200);
+  border: 2px solid var(--ink);
   border-radius: var(--radius);
   background: var(--n-0);
   color: var(--n-600);
@@ -2021,28 +2049,30 @@ input[type="radio"] {
 .ticket-cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
-  gap: var(--space-3);
+  gap: var(--space-5);
 }
 
 .ticket-card {
   min-width: 0;
-  border: 1px solid var(--n-200);
+  border: 2px solid var(--ink);
   border-radius: var(--radius-lg);
   background: var(--n-0);
+  box-shadow: var(--shadow);
   transition: border-color var(--dur-fast) var(--ease);
 }
 
 .ticket-card:hover,
 .ticket-card:focus-within {
-  border-color: var(--n-500);
+  border-color: var(--ink);
 }
 
 .ticket-card-current {
-  border-inline-start: 3px solid var(--accent-500);
+  border-inline-start: 2px solid var(--ink);
+  background: var(--yellow);
 }
 
 .ticket-card-terminal {
-  border-color: var(--n-200);
+  border-color: var(--ink);
   background: var(--n-25);
 }
 
@@ -2092,7 +2122,7 @@ input[type="radio"] {
 
 .ticket-card-title {
   color: var(--n-900);
-  font-size: var(--fs-h3);
+  font-size: 1.375rem;
   overflow-wrap: anywhere;
 }
 
@@ -2125,6 +2155,69 @@ input[type="radio"] {
 
   .ticket-card-link:hover .ticket-card-arrow,
   .ticket-card-link:focus-visible .ticket-card-arrow {
+    transform: none;
+  }
+}
+
+/* Campus repair identity: decorative lettering and a real workflow, no fake metrics. */
+.login-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  margin-bottom: var(--space-6);
+}
+
+.login-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  border: 2px solid var(--ink);
+  border-radius: 100px;
+  background: var(--n-0);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+
+.login-outline {
+  color: var(--yellow);
+  -webkit-text-stroke: 2px var(--ink);
+}
+
+.login-points li::before {
+  counter-increment: repair-step;
+  content: "0" counter(repair-step);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+}
+
+.login-brand .brand-mark {
+  background: var(--charcoal);
+  color: var(--yellow);
+  box-shadow: var(--shadow);
+}
+
+.login-head .page-sub {
+  margin-top: var(--space-2);
+}
+
+.trend-legend i {
+  outline: 2px solid var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button,
+  .button {
+    transition: none;
+  }
+
+  button:hover:not(:disabled),
+  button:active:not(:disabled),
+  .button:hover {
     transform: none;
   }
 }
